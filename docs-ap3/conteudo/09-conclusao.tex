@@ -23,9 +23,10 @@
   \item \textbf{A rega depende do usuário.} O índice só zera quando o
     aplicativo manda \texttt{03}. Rega esquecida no aplicativo vira aviso
     falso; rega registrada de outro dia não zera o nó.
-  \item \textbf{Nada medido no chip.} Latência, pilha e a campanha de
-    \SI{8}{\hour} (\CT{26} e \CT{28}) estão pendentes. O espaço e a
-    concordância com o Python foram verificados no PC.
+  \item \textbf{Pouco tempo no chip.} O \emph{benchmark} (\CT{26})
+    confirmou latência e concordância no próprio nó, mas a operação
+    contínua com o modelo se resume à campanha de \SI{8}{\hour}
+    (\CT{28}), com uma rega só e o notebook no lugar do aplicativo.
   \item \textbf{Sem segurança no BLE.} Continua sem pareamento: qualquer
     central ao alcance pode escrever \texttt{03} e zerar o índice
     (Seção~\ref{sec:operacao}).
@@ -41,8 +42,8 @@ O próximo passo é trocar a simulação por um vaso de verdade. A equipe
 propõe:
 
 \begin{enumerate}
-  \item gravar o nó, rodar o \texttt{benchmark} e a campanha de
-    \SI{8}{\hour}, e fechar os 11 requisitos que dependem do chip;
+  \item repetir a campanha com o aplicativo como central e mais de uma
+    rega, para fechar o \RF{15}, e medir a corrente do nó (\RNF{01});
   \item uma campanha de duas a quatro semanas com uma planta real, regas
     registradas no aplicativo e o vaso pesado numa balança de cozinha
     antes de cada rega, para ter rótulos medidos e comparar com a

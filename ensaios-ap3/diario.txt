@@ -1,0 +1,5 @@
+2026-12-05 10:28:58 nó gravado com o firmware esp32dev (espressif32 6.9.0); registro serial iniciado com pulso em EN
+2026-12-05 10:34:29 rega registrada pelo notebook (comando 03 via BLE, ensaios-ap3/registrar_rega.py); a equipe saiu de casa e o app ficou fora do alcance
+2026-12-05 10:34:49 gravador.py iniciado como central no notebook (ensaios-ap3/mensagens.csv)
+2026-12-05 14:29:02.197649586 EN por pulso em RTS (reabrindo o registro serial)
+2026-12-05 18:45:03 gravador encerrado (fim das 8 h; registro serial caiu às 17:18:22 por reconexão USB do CP2102)

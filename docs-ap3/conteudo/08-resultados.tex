@@ -39,7 +39,7 @@ Tabelas na \emph{flash} & cerca de \SI{247.5}{\kilo\byte} & \SI{2400}{\byte} \\
 Tipos & \texttt{float} & \texttt{int16} e \texttt{uint8} \\
 F1 \enquote{precisa}, por vaso & 0,469 $\pm$ 0,123 & 0,563 $\pm$ 0,086 \\
 Diferença C contra Python (\CT{25}) & $5{,}4\times10^{-7}$ & $4{,}9\times10^{-7}$ \\
-Latência no chip (\CT{26}) & \pendente{benchmark} & \pendente{benchmark} \\
+Latência no chip (\CT{26}) & \SI{969.2}{\micro\second} & \SI{27.4}{\micro\second} \\
 \bottomrule
 \end{tabular}
 \fonte{Elaborada pela equipe com \texttt{ia/treinar.py} e \texttt{ia/exportar.py}.}
@@ -58,8 +58,15 @@ que o da AP2 compilado com a mesma versão das ferramentas: o modelo, o acumulad
 para \SI{20}{\byte}, o limite de uma notificação com o MTU padrão; a
 \SI{60}{\second}, são \SI{28.8}{\kilo\byte} por dia.
 
-A campanha de \SI{8}{\hour} (\CT{28}, Seção~\ref{sec:campanha-ap3}) ainda
-não foi feita. O que se tem do sistema em operação é a campanha da AP2
+A campanha de \SI{8}{\hour} (\CT{28}, Seção~\ref{sec:campanha-ap3}) rodou
+em 05/12/2026, com o notebook no lugar do aplicativo: 490 de 490 pacotes
+em \SI{8.16}{\hour}, mediana de \SI{60.2}{\second}, byte 19 igual à serial
+em todos os 403 pacotes comparáveis e o índice restaurado da NVS depois
+do EN. A chance ficou entre 0 e 2\,\%: \SI{8}{\hour} depois de uma rega,
+o índice chegou a \SI{16.9}{\kilo\pascal\cdot\hour}, longe da referência
+de \SI{60}{\kilo\pascal\cdot\hour}, e o modelo não tinha por que avisar.
+A campanha confirma o caminho dos dados; quanto ao acerto do aviso, não
+diz nada. Para isso, o que se tem é a campanha da AP2
 passada pelo modelo (\CT{29}, Figura~\ref{fig:campanha-modelo}): o índice
 de secagem chegou a \SI{58.2}{\kilo\pascal\cdot\hour} em \SI{24}{\hour}, e o
 primeiro aviso saiu em \SI{23.7}{\hour}, com chance de 0,38. A simulação
@@ -72,20 +79,19 @@ e o DHT11 aquecido ao sol (\SI{44.4}{\celsius}, acima dos
 
 \section{Requisitos atendidos}
 
-\noindent\textbf{Placar:} 15 de 26 requisitos atendidos, 6 atendidos em
-parte, 5 não verificados e nenhum não atendido
-(Tabela~\ref{tab:rastreabilidade}). Dos 15, 8 vêm dos ensaios da AP2 e
-seguem valendo porque o código que eles testam não mudou; os outros 7
-foram verificados na \rotuloAP{} no PC ou por inspeção (validação,
-comparação C contra Python, testes do aplicativo, pinos e tamanho do
-pacote).
+\noindent\textbf{Placar:} 23 de 26 requisitos atendidos, 2 atendidos em
+parte, 1 não verificado e nenhum não atendido
+(Tabela~\ref{tab:rastreabilidade}). Dos 23, 8 vêm dos ensaios da AP2 e
+seguem valendo porque o código que eles testam não mudou; 9 foram
+verificados na \rotuloAP{} no PC, no chip pelo \emph{benchmark}
+(\RNF{12} e \RNF{13}) ou por inspeção (validação, comparação C contra
+Python, testes do aplicativo, pinos e tamanho do pacote); e 6 na
+campanha de \SI{8}{\hour} (\RF{01}, \RF{05}, \RF{07}, \RF{14}, \RNF{05}
+e \RNF{07}).
 
-Os 11 que faltam têm uma causa comum: a equipe não gravou o nó com o
-\emph{firmware} da \rotuloAP{} antes de fechar este relatório. Quatro dependem
-só disso (\RF{01} e \RF{05}, com o novo período e o novo CSV; \RF{15},
-o índice através de um reinício; \RNF{12}, a latência). Cinco estão em
-parte porque metade foi verificada no PC e metade espera o chip ou a
-campanha (\RF{07}, \RF{14}, \RNF{05}, \RNF{07} e \RNF{13}). Os dois
+Os 3 que faltam: \RF{15} fica em parte porque a campanha teve uma rega
+só; o zerar e a restauração depois do reinício passaram, mas a entrada
+no histórico, que começa na segunda rega, não foi exercitada. Os dois
 restantes vêm da AP2: \RF{10}, porque o nó não guarda temperatura e
 umidade sem central (\DP{8}), e \RNF{01}, porque a equipe segue sem
 medidor USB.

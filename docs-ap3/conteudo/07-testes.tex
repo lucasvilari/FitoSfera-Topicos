@@ -44,7 +44,7 @@ CT-05 & RF-05  & 10 linhas CSV da serial com 7 campos & 11 de 11 linhas com 7 ca
 CT-06 & RF-06  & fio do DHT11 solto e reconectado & 3 tentativas a cada \SI{5}{\second} e envio com campos ausentes; volta sozinho (nRF Connect) & \aprovado \\
 CT-07 & RNF-01 & corrente média na USB & não medida: a equipe não tem medidor USB; estimativa de \SI{46}{\milli\ampere} & \naoverificado \\
 CT-10 & RNF-04 & pinos contra a folha de dados & GPIO18, 21 e 22; nenhum restrito & \aprovado \\
-CT-12 & RF-07  & pacote no contrato & AP2: 19 de 19 pacotes com \SI{19}{\byte} nos ensaios; 0 fora do contrato em 288 na campanha. \rotuloAP: exemplos de 19 e \SI{20}{\byte} decodificados pelo gravador e pelo aplicativo (testes automáticos); pacote de \SI{20}{\byte} no chip ainda não visto & \parcial \\
+CT-12 & RF-07  & pacote no contrato & AP2: 19 de 19 pacotes com \SI{19}{\byte} nos ensaios; 0 fora do contrato em 288 na campanha. \rotuloAP: exemplos de 19 e \SI{20}{\byte} decodificados pelo gravador e pelo aplicativo (testes automáticos); na campanha (\CT{28}), 0 fora do contrato em 490 pacotes de \SI{20}{\byte} & \aprovado \\
 CT-13 & RF-08  & medir agora e assinatura & assinatura: pacote em \SI{0.47}{\second}; 10 de 10 \texttt{01} com pacote novo e sequência seguinte, latência mediana \SI{0.17}{\second}, máxima \SI{0.22}{\second} (\texttt{ensaio.py}) & \aprovado \\
 CT-14 & RF-09  & confirmação zera o contador & sem confirmação, 114, 117 e \SI{121}{\second}; com \texttt{02} de sequência errada, \SI{124}{\second}; com a do pacote em espera, \SI{3}{\second} no pacote seguinte (\texttt{ensaio.py}) & \aprovado \\
 CT-15 & RF-10  & \textbf{queda do enlace} (Bluetooth do PC desligado \SI{2}{\minute}) & reconectou \SI{7.2}{\second} depois do \texttt{power on}; 1 leitura perdida, medida com o rádio desligado & \aprovado \\
@@ -73,9 +73,9 @@ CT-23 & RNF-09 & tamanho do pacote & \texttt{sizeof(pacote)} = 20 na \rotuloAP{}
 \midrule
 CT-24 & RNF-10 & F1 da classe \enquote{precisa} num vaso fora do treino & GroupKFold por vaso (6 dobras): 0,563 $\pm$ 0,086, contra 0,273 da regra fixa; por ano: 0,585 & \aprovado \\
 CT-25 & RF-13, RF-14, RNF-11, RNF-13 & C contra Python no PC; tamanho das tabelas & 64 de 64 vetores; diferença máxima $4{,}9\times10^{-7}$; acumulador com 24 h iguais: 0,318 nos dois; tabelas de \SI{2400}{\byte}, sem \texttt{malloc} & \aprovado \\
-CT-26 & RNF-12, RNF-13 & latência, pilha e concordância no chip a \SI{80}{\mega\hertz} & ambiente \texttt{benchmark} compilado (\SI{876781}{\byte} de \emph{flash}); saída do chip \pendente{colar a saída do benchmark} & \naoverificado \\
+CT-26 & RNF-12, RNF-13 & latência, pilha e concordância no chip a \SI{80}{\mega\hertz} & no chip a \SI{80}{\mega\hertz}: \SI{27.4}{\micro\second} por inferência (\SI{969.2}{\micro\second} na \enquote{antes}); diferença máxima 0,000000; pilha abaixo da resolução; \emph{heap} \SI{264}{\byte} menor durante o teste & \aprovado \\
 CT-27 & RF-16, RF-17 & aviso e comando de rega no aplicativo & testes automáticos: aviso acima de 0,32, um por ciclo; \texttt{03} na rega de agora, reenviado ao reconectar; falha do sensor não desfaz a rega & \aprovado \\
-CT-28 & RF-01, RF-14, RF-15, RNF-05, RNF-07 & \textbf{campanha de \SI{8}{\hour}} com o modelo no chip e o aplicativo & \pendente{rodar a campanha de 8 h} & \naoverificado \\
+CT-28 & RF-01, RF-05, RF-07, RF-14, RF-15, RNF-05, RNF-07 & \textbf{campanha de \SI{8}{\hour}} com o modelo no chip; o notebook no lugar do aplicativo & \SI{8.16}{\hour}; 490 de 490 pacotes, mediana \SI{60.2}{\second}; byte 19 igual à serial em 403 de 403; 413 linhas com 9 campos; índice restaurado depois do EN & \parcial \\
 CT-29 & DP-13 & o modelo sobre os dados reais da AP2 (fora da distribuição) & primeiro aviso em \SI{23.7}{\hour} (chance 0,38); nenhum vaso simulado chegou ao limite; \SI{44.4}{\celsius} acima do máximo do treino (\SI{40.8}{\celsius}) & \parcial \\
 CT-30 & RF-07 & gravador aceita 19 e \SI{20}{\byte} & 11 de 11 testes automáticos; \texttt{prob\_pct} gravado; arquivos da AP2 relidos com \texttt{--periodo 300} & \aprovado \\
 \bottomrule
@@ -107,16 +107,21 @@ CT-30 & RF-07 & gravador aceita 19 e \SI{20}{\byte} & 11 de 11 testes automátic
   \item \textbf{No chip} (\CT{26}). O ambiente \texttt{benchmark} roda os
     mesmos 64 vetores no ESP32, mede a inferência 200 vezes (20 no modelo
     \enquote{antes}) e imprime pilha e \emph{heap}. Compila, mas não foi
-    gravado: a equipe não tinha o nó em mãos ao escrever este relatório.
+    gravado em 05/12/2026: \SI{27.4}{\micro\second} por inferência e a
+    mesma probabilidade do Python nos 64 vetores.
   \item \textbf{O aplicativo} (\CT{27}). Os testes novos cobrem o
     decodificador (8, 19 e \SI{20}{\byte}; \texttt{0xFF} vira
     \enquote{sem chance}), o \texttt{SensorBluetooth} (o \texttt{03} vai
     na hora ou na próxima conexão), o \texttt{RegistrarRega} (rega de
     outro dia não avisa o nó) e o aviso pelo modelo (um por ciclo).
   \item \textbf{A campanha de \SI{8}{\hour}} (\CT{28}). O roteiro está na
-    Seção~\ref{sec:campanha-ap3}: o nó com o modelo, o aplicativo
-    conectado, uma rega registrada no começo e o gravador desligado. É o
-    único teste que junta tudo; fica pendente.
+    Seção~\ref{sec:campanha-ap3}: o nó com o modelo, uma rega registrada
+    no começo e um EN no meio. Rodou em 05/12/2026 com o notebook no
+    lugar do aplicativo, porque a equipe estava fora de casa: o
+    \texttt{03} saiu do notebook e o gravador foi o central. Todos os
+    critérios medidos passaram (Tabela~\ref{tab:campanha-ap3}); o
+    veredito é parcial porque o aplicativo não foi o central, e a parte
+    dele fica com o \CT{27}.
   \item \textbf{Fora da distribuição} (\CT{29}). As 24 h da AP2 passam
     pelo acumulador e pelo modelo (\texttt{avaliar\_campanha.py},
     Figura~\ref{fig:campanha-modelo}). O modelo avisou perto do fim, com
@@ -228,6 +233,16 @@ Abaixo, cada um com o equivalente no BLE e o que o resultado mostra.
     e chegou a \SI{44.4}{\celsius}: é o sensor aquecido, não o ar do quarto.
     As leituras ao sol direto (até cerca de 14:55 de 24/10) precisam
     dessa ressalva na rotulagem.
+  \item \textbf{A plataforma sem versão fixa quebrou o BLE} (\rotuloAP).
+    Sem versão no \texttt{platformio.ini}, o PlatformIO baixou a
+    \texttt{espressif32} 9.0.0, com o núcleo Arduino 3; nela, o
+    NimBLE-Arduino 1.4 não inicia o controlador BLE e o nó reinicia em
+    laço. A plataforma foi fixada em 6.9.0.
+  \item \textbf{O registro serial caiu no meio da campanha} (\rotuloAP).
+    Às 17:18:22 de 05/12, o conversor USB do nó se desconectou e
+    reconectou; o nó seguiu no ar, mas o registro serial não reabriu a
+    porta e a serial perdeu as últimas \SI{1.4}{\hour}. O BLE não teve
+    lacuna. Reabrir a porta sozinho quando ela some resolve.
 \end{enumerate}
 
 As quatro falhas que a AP1 encontrou na revisão foram resolvidas na AP2:

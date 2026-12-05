@@ -20,8 +20,11 @@ fora do treino, contra 0,273 de uma regra fixa; o modelo de antes da
 otimização ocupava cerca de 247 kB e tinha F1 de 0,469. O código em C
 reproduz o Python com diferença abaixo de $10^{-6}$. O aplicativo mostra
 a chance, avisa acima de 32\,\% e manda ao nó um comando quando o
-usuário registra uma rega. Dos 26 requisitos, 15 foram atendidos, 6 em
-parte e 5 aguardam as medidas no chip e uma campanha de oito horas. O
+usuário registra uma rega. Numa campanha de oito horas no nó, chegaram
+490 de 490 leituras, e a chance enviada foi igual à calculada no chip em
+todas as comparadas. Dos 26 requisitos, 23 foram atendidos, 2 em parte e
+1 não foi verificado. No chip, uma inferência
+leva \SI{27}{\micro\second}. O
 ponto fraco é que os rótulos são simulados: sobre os dados reais do ciclo
 anterior, o modelo avisou mais cedo do que a simulação indicava.
 
@@ -48,8 +51,11 @@ integer thresholds fits in 2,400 bytes and reaches an F1 of 0.563 on the
 rule; the model before optimization took about 247 kB and scored 0.469.
 The C code reproduces Python with differences below $10^{-6}$. The app
 shows the chance, notifies above 32\,\% and sends the node a command when
-the user logs a watering. Of 26 requirements, 15 were met, 6 partially
-and 5 await on-chip measurements and an eight-hour campaign. The weak
+the user logs a watering. In an eight-hour campaign on the node, 490 of
+490 readings arrived, and the chance sent matched the one computed on the
+chip in every reading compared. Of 26 requirements, 23 were met, 2
+partially and 1 was not verified. On the chip, one inference takes
+27~\textmu s. The weak
 point is that labels are simulated: on the real data from the previous
 cycle, the model warned earlier than the simulation suggested.
 

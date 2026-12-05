@@ -222,32 +222,32 @@ RNF-05 & $\geq$ \SI{24}{\hour} & a campanha da \rotuloAP\ tem \SI{8}{\hour}, com
 \toprule
 \textbf{Requisito} & \textbf{Onde foi atendido} & \textbf{Caso de teste} & \textbf{Situação} \\
 \midrule
-RF-01  & Seção~\ref{sec:firmware}; \DP{4}, \DP{9}             & \CT{01}, \CT{28} & \naoverificado{} (\SI{60}{\second}) \\
+RF-01  & Seção~\ref{sec:firmware}; \DP{4}, \DP{9}             & \CT{01}, \CT{28} & \aprovado{} (\SI{60}{\second}) \\
 RF-02  & Seção~\ref{sec:sinal}; \DP{2}                        & \CT{02} & \aprovado{} (AP2) \\
-RF-05  & Seção~\ref{sec:firmware}                             & \CT{05} & \naoverificado{} (9 campos) \\
+RF-05  & Seção~\ref{sec:firmware}                             & \CT{05}, \CT{28} & \aprovado{} (9 campos) \\
 RF-06  & Seção~\ref{sec:falha}                                & \CT{06} & \aprovado{} (AP2) \\
-RF-07  & Seção~\ref{sec:contrato-dados}; \DP{7}               & \CT{12}, \CT{27}, \CT{30} & \parcial \\
+RF-07  & Seção~\ref{sec:contrato-dados}; \DP{7}               & \CT{12}, \CT{27}, \CT{28}, \CT{30} & \aprovado \\
 RF-08  & Seção~\ref{sec:fw-comunicacao}                       & \CT{13} & \aprovado{} (AP2) \\
 RF-09  & Seção~\ref{sec:fw-comunicacao}; \DP{6}               & \CT{14} & \aprovado{} (AP2) \\
 RF-10  & Seção~\ref{sec:gravador}                             & \CT{15}, \CT{16} & \parcial{} (AP2) \\
 RF-11  & Seção~\ref{sec:fw-comunicacao}                       & \CT{17} & \aprovado{} (AP2) \\
 RF-12  & Seção~\ref{sec:fw-comunicacao}; \DP{8}               & \CT{20} & \aprovado{} (AP2) \\
 RF-13  & Seções~\ref{sec:pipeline} e \ref{sec:inferencia}     & \CT{25} & \aprovado \\
-RF-14  & Seção~\ref{sec:inferencia}; \DP{12}                  & \CT{25}, \CT{28} & \parcial \\
-RF-15  & Seção~\ref{sec:inferencia}; \DP{15}                  & \CT{28} & \naoverificado \\
+RF-14  & Seção~\ref{sec:inferencia}; \DP{12}                  & \CT{25}, \CT{28} & \aprovado \\
+RF-15  & Seção~\ref{sec:inferencia}; \DP{15}                  & \CT{28} & \parcial{} (uma rega só) \\
 RF-16  & Seção~\ref{sec:app}                                  & \CT{27} & \aprovado \\
 RF-17  & Seção~\ref{sec:app}                                  & \CT{27} & \aprovado \\
 RNF-01 & Apêndice~\ref{ap:energia}                            & \CT{07} & \naoverificado \\
 RNF-04 & Apêndice~\ref{ap:barramento}; \DP{5}                 & \CT{10} & \aprovado \\
-RNF-05 & Seções~\ref{sec:falha} e \ref{sec:campanha-ap3}      & \CT{22}, \CT{28} & \parcial \\
+RNF-05 & Seções~\ref{sec:falha} e \ref{sec:campanha-ap3}      & \CT{22}, \CT{28} & \aprovado \\
 RNF-06 & Seção~\ref{sec:tecnologia}; \DP{11}                  & \CT{21} & \aprovado{} (AP2) \\
-RNF-07 & Seção~\ref{sec:qualidade}                            & \CT{22}, \CT{28} & \parcial \\
+RNF-07 & Seção~\ref{sec:qualidade}                            & \CT{22}, \CT{28} & \aprovado \\
 RNF-08 & Seção~\ref{sec:topicos}                              & \CT{18} & \aprovado{} (AP2) \\
 RNF-09 & Seção~\ref{sec:contrato-dados}; \DP{7}               & \CT{23} & \aprovado \\
 RNF-10 & Seção~\ref{sec:treino}; \DP{14}                      & \CT{24} & \aprovado \\
 RNF-11 & Seção~\ref{sec:otimizacao}                           & \CT{25} & \aprovado \\
-RNF-12 & Seção~\ref{sec:otimizacao}                           & \CT{26} & \naoverificado \\
-RNF-13 & Seção~\ref{sec:inferencia}                           & \CT{25}, \CT{26} & \parcial \\
+RNF-12 & Seção~\ref{sec:otimizacao}                           & \CT{26} & \aprovado \\
+RNF-13 & Seção~\ref{sec:inferencia}                           & \CT{25}, \CT{26} & \aprovado \\
 \bottomrule
 \end{tabular}
 \fonte{Elaborada pela equipe.}

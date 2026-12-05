@@ -351,12 +351,12 @@ Nós & \num{27492} & 472 & $-$98,3\,\% \\
 Tabelas na \emph{flash} (kB) & 247,5 & 2,4 & $-$99,0\,\% \\
 \emph{Firmware} inteiro na \emph{flash} (kB) & 876,8$^{a}$ & 624,1 & $-$28,8\,\% \\
 RAM estática do \emph{firmware} (kB) & 35,9 & 35,9 & 0 \\
-RAM de pico da inferência (pilha, B) & \pendente{benchmark} & \pendente{benchmark} & --- \\
-Latência de inferência (\si{\micro\second}, \SI{80}{\mega\hertz}) & \pendente{benchmark} & \pendente{benchmark} & --- \\
-Energia por inferência (\si{\micro\joule})$^{b}$ & \pendente{benchmark} & \pendente{benchmark} & --- \\
+RAM de pico da inferência (pilha, B) & 0$^{c}$ & 0$^{c}$ & --- \\
+Latência de inferência (\si{\micro\second}, \SI{80}{\mega\hertz}) & 969,2 & 27,4 & $-$97,2\,\% \\
+Energia por inferência (\si{\micro\joule})$^{b}$ & 143,9 & 4,1 & $-$97,2\,\% \\
 \bottomrule
 \end{tabular}
-\fonte{Elaborada pela equipe. Tamanhos das tabelas por \caminho{ia/exportar.py}; tamanhos do \emph{firmware} pelo PlatformIO. $^{a}$~Ambiente \texttt{benchmark}, com as duas florestas e os vetores de teste; o \emph{firmware} da AP2 tinha \SI{616.6}{\kilo\byte}. $^{b}$~Latência $\times$ \SI{3.3}{\volt} $\times$ \SI{45}{\milli\ampere} (corrente média \estimativa{}, Apêndice~\ref{ap:energia}).}
+\fonte{Elaborada pela equipe. Tamanhos das tabelas por \caminho{ia/exportar.py}; tamanhos do \emph{firmware} pelo PlatformIO. $^{a}$~Ambiente \texttt{benchmark}, com as duas florestas e os vetores de teste; o \emph{firmware} da AP2 tinha \SI{616.6}{\kilo\byte}. $^{b}$~Latência $\times$ \SI{3.3}{\volt} $\times$ \SI{45}{\milli\ampere} (corrente média \estimativa{}, Apêndice~\ref{ap:energia}). $^{c}$~Pela marca d'água da pilha da tarefa: a chamada não passou do máximo que a tarefa já tinha usado, então o acréscimo fica abaixo da resolução do método; o código não aloca memória e a pilha guarda 6 inteiros de 16 bits e alguns índices.}
 \end{table}
 
 A poda melhorou o modelo, além de diminuí-lo: a floresta grande decorava
@@ -396,8 +396,14 @@ $5{,}4 \times 10^{-7}$ na floresta \enquote{antes} (arredondamento de
 \texttt{float}), e o acumulador, alimentado com 24\,h iguais, dá o mesmo
 vetor e a mesma probabilidade (0,318) do Python (\CT{25}). No chip, o
 ambiente \texttt{benchmark} repete a conferência e mede latência, pilha e
-heap a \SI{80}{\mega\hertz} (\CT{26}): \pendente{colar a saída \texttt{\#}
-do benchmark e preencher a Tabela~\ref{tab:otimizacao}}.
+heap a \SI{80}{\mega\hertz} (\CT{26}). No nó, em 05/12/2026: diferença
+máxima de 0,000000 na floresta embarcada e de 0,000001 na \enquote{antes};
+\SI{27.4}{\micro\second} por inferência da embarcada contra
+\SI{969.2}{\micro\second} da \enquote{antes}; \SI{6.4}{\micro\second}
+para atualizar os atributos a cada leitura; \emph{heap} livre de
+\SI{244208}{\byte} depois do teste, \SI{264}{\byte} a menos que antes
+(Tabela~\ref{tab:otimizacao}; saída completa em
+\caminho{ensaios-ap3/ct26-benchmark.log}).
 
 \noindent\textbf{O que o sistema faz com o resultado.} Na AP1, a decisão
 de atuação era um LED aceso por limiar fixo no \emph{firmware}; na AP2,

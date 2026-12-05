@@ -1,0 +1,10 @@
+ts,hora_utc,evento,detalhe
+1796477689.875,2026-12-05T13:34:49.874+00:00,inicio_gravador,procurando 'FitoSfera'
+1796477691.026,2026-12-05T13:34:51.025+00:00,encontrado,8C:94:DF:8F:FA:16 rssi=-48 dBm
+1796477692.002,2026-12-05T13:34:52.002+00:00,conectado,8C:94:DF:8F:FA:16
+1796477692.189,2026-12-05T13:34:52.188+00:00,inscrito,a assinatura faz o nó medir e enviar na hora
+1796491744.526,2026-12-05T17:29:04.525+00:00,desconectado,8C:94:DF:8F:FA:16
+1796491747.645,2026-12-05T17:29:07.644+00:00,encontrado,8C:94:DF:8F:FA:16 rssi=-68 dBm
+1796491748.760,2026-12-05T17:29:08.760+00:00,conectado,8C:94:DF:8F:FA:16
+1796491748.945,2026-12-05T17:29:08.944+00:00,inscrito,a assinatura faz o nó medir e enviar na hora
+1796507101.028,2026-12-05T21:45:01.028+00:00,fim_gravador,490 pacotes nesta execução

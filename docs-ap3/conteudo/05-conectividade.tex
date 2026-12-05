@@ -557,17 +557,31 @@ pelo aplicativo, e o gravador ou o aplicativo recebe os pacotes de
 \toprule
 \textbf{Item} & \textbf{Valor} \\
 \midrule
-Local de instalação do nó        & \pendente{local} \\
-Início e fim                     & \pendente{datas e horas} \\
-Duração e período                & \pendente{duração}; \SI{60}{\second} \\
-Leituras esperadas e recebidas   & \pendente{de \texttt{qualidade.py}} \\
-Completude                       & \pendente{de \texttt{qualidade.py}} \\
-Chance no fim (\texttt{prob\_pct}) & \pendente{último pacote} \\
-\texttt{03} e reinício           & \pendente{horário e linhas \texttt{\#} da serial} \\
+Local de instalação do nó        & jardim interno da casa, com sol direto em parte do dia (até \SI{76278}{lux}) \\
+Início e fim                     & 05/12/2026: nó gravado às 10:28:58; gravador de 10:34:52 a 18:44:43; serial de 10:28:58 a 17:17:32 \\
+Duração e período                & \SI{8.16}{\hour} no gravador; \SI{60}{\second} (mediana \SI{60.2}{\second}) \\
+Leituras esperadas e recebidas   & 490 e 490, todas de \SI{20}{\byte}; 1 seq faltando (a primeira depois do EN) \\
+Completude                       & 100,0\,\% das janelas; 0 campos ausentes; 0 lacunas acima de \SI{90}{\second} \\
+Chance no fim (\texttt{prob\_pct}) & 2\,\%, entre 0 e 2\,\% em toda a campanha; índice de \SI{16.9}{\kilo\pascal\cdot\hour} na última linha da serial, contra a referência de \SI{60}{\kilo\pascal\cdot\hour} \\
+\texttt{03} e reinício           & \texttt{03} às 10:34:29: \texttt{\# rega registrada; referencia do vaso = 60.0 kPa.h}, chance de \texttt{0xFF} para 2\,\%. EN às 14:29:02: \texttt{\# indice restaurado: ativo=1, 3.8 h desde a rega, 9.1 kPa.h}; gravador reconectado em \SI{4.2}{\second} \\
 \bottomrule
 \end{tabular}
-\fonte{Elaborada pela equipe.}
+\fonte{Elaborada pela equipe, com \texttt{qualidade.py} sobre \caminho{ensaios-ap3/mensagens.csv} e o registro \caminho{ensaios-ap3/campanha-serial.log}.}
 \end{table}
+
+\noindent\textbf{O que saiu diferente do roteiro.} A equipe precisou
+sair de casa logo depois de gravar o nó, e o celular foi junto. O papel
+do aplicativo ficou com o notebook: o \texttt{03} foi escrito pelo BLE
+do notebook (\caminho{ensaios-ap3/registrar_rega.py}), com o mesmo
+comando que o aplicativo manda, e o \texttt{gravador.py} foi o central
+durante toda a campanha. O EN foi um pulso na linha RTS do conversor
+USB, que na DevKit está ligada ao EN; para o ESP32, é o mesmo que
+apertar o botão, e a serial o registrou como \texttt{POWERON\_RESET}.
+Às 17:18:22 o conversor USB se desconectou e reconectou sozinho; o nó
+não reiniciou (o id de reinício seguiu o mesmo e o BLE não teve
+lacuna), mas o registro serial parou ali. Por isso a comparação do byte
+19 com a serial cobre 403 dos 490 pacotes, e não todos. O DHT11 voltou a
+marcar até \SI{44.8}{\celsius} nas horas de sol, a mesma ressalva da AP2.
 
 % ---------------------------------------------------------------------
 \section{Plano de operação e segurança}

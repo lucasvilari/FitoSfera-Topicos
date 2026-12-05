@@ -1,0 +1,54 @@
+# qualidade.py sobre ensaios-ap3/mensagens.csv (eventos: ensaios-ap3/eventos.csv)
+
+## Campanha
+inicio                      05/12 10:34:52 (hora de Teresina)
+fim                         05/12 18:44:43
+duracao                     8h09min52s (8.16 h)
+periodo nominal             60 s
+leituras esperadas          490  (duracao / periodo, +1)
+
+## Contagens
+linhas no arquivo           490
+fora do contrato            0  (tamanho diferente de 19 ou 20 bytes)
+repetidas (descartadas)     0
+leituras unicas             490
+  extras (fora do ciclo)    0  (assinatura ao reconectar ou comando 0x01)
+  no ciclo de 60 s          490
+faltam (a sequencia pulou)  1  (o no mediu, ninguem recebeu)
+reinicios do no             1
+  05/12 14:29:09  novo id 35f3, primeira seq recebida 2
+leituras sem hora do no     490 de 490  (o no nao tem relogio; hora = chegada no gravador)
+
+## Completude
+janelas de 60 s c/ leitura 490 de 490  -> 100.0 %
+unicas no ciclo / esperadas 490 de 490  -> 100.0 %
+
+## Tempo
+intervalo entre leituras    mediana 60.2 s; min 44.7 s; max 60.2 s
+seg. sem confirmacao        mediana 60 s; max 353 s  (no pacote; ~60 s = confirmacao anterior chegou)
+  acima de 120 s            1  (a confirmacao anterior nao chegou ao no)
+
+## Sensores
+temperatura (C)    ausentes    0; fora de 0.0..50.0:   0; observada 28.5 a 44.8
+umidade (%)        ausentes    0; fora de 20.0..90.0:   0; observada 26.0 a 67.0
+luz (lux)          ausentes    0; fora de 0..121557:   0; observada 0 a 76278
+
+## Lacunas (intervalo > 90 s): 0
+tempo total em lacunas      0min00s
+
+## Luz integrada por dia (diferenca do acumulado, dia da chegada)
+05/12     1576274 lux.min  ~  1.75 mol/m2/dia  (490 leituras de 1440 num dia)
+
+## Enlace BLE (do arquivo de eventos)
+encontrado -> conectado     mediana 1.0 s; max 1.1 s; n = 2
+conectado -> 1o pacote      mediana 0.3 s; max 0.3 s; n = 2
+desconectado -> conectado   mediana 4.2 s; max 4.2 s; n = 1
+RSSI ao encontrar           mediana -58 dBm; pior -68 dBm; melhor -48 dBm; n = 2
+
+## Eventos do gravador
+encontrado             2
+conectado              2
+inscrito               2
+inicio_gravador        1
+desconectado           1
+fim_gravador           1

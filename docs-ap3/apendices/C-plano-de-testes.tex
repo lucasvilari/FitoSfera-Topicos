@@ -121,8 +121,8 @@ python gravador/gravador.py --saida ensaios/ct17.csv --eventos ensaios/ct17-even
   2. Ler a característica de leitura no nRF Connect e conferir o tamanho.\newline
   3. Na campanha, ler \texttt{fora} \texttt{do} \texttt{contrato} no \texttt{qualidade.py}.}
 \linhaCT{Resultado esperado}{Os 3 exemplos do README decodificados com os valores da tabela; 19 bytes no nRF Connect; 0 fora do contrato.}
-\linhaCT{Resultado obtido}{AP2: testes automáticos, 5 de 5 do decodificador passando; nRF Connect, pacotes de 19 bytes; gravador (teste de fumaça e ensaios), 19 de 19 pacotes com \SI{19}{\byte}; campanha, 0 fora do contrato em 288 pacotes. \rotuloAP: o gravador e o aplicativo decodificam pacotes de 19 e \SI{20}{\byte} nos testes automáticos (\CT{27} e \CT{30}); o pacote de \SI{20}{\byte} ainda não foi lido do chip.}
-\linhaCT{Veredito}{\parcial}
+\linhaCT{Resultado obtido}{AP2: testes automáticos, 5 de 5 do decodificador passando; nRF Connect, pacotes de 19 bytes; gravador (teste de fumaça e ensaios), 19 de 19 pacotes com \SI{19}{\byte}; campanha, 0 fora do contrato em 288 pacotes. \rotuloAP: o gravador e o aplicativo decodificam pacotes de 19 e \SI{20}{\byte} nos testes automáticos (\CT{27} e \CT{30}); na campanha de 8 h (\CT{28}), 490 pacotes de \SI{20}{\byte} lidos do chip, 0 fora do contrato.}
+\linhaCT{Veredito}{\aprovado}
 \linhaCT{Evidência}{Saída do \texttt{unittest}; Apêndice~\ref{ap:campanha}.}
 \end{quadroCT}
 
@@ -298,9 +298,9 @@ python gravador/gravador.py --saida ensaios/ct17.csv --eventos ensaios/ct17-even
 \linhaCT{Procedimento}{1. Em \caminho{firmware/}: \texttt{pio} \texttt{run} \texttt{-e} \texttt{benchmark} \texttt{-t} \texttt{upload}.\newline
   2. \texttt{pio} \texttt{device} \texttt{monitor} e copiar as linhas \texttt{\#} do boot.}
 \linhaCT{Resultado esperado}{Latência $\leq$ \SI{1}{\milli\second}; diferença $\leq 10^{-3}$.}
-\linhaCT{Resultado obtido}{\pendente{colar a saída do benchmark}}
-\linhaCT{Veredito}{\naoverificado}
-\linhaCT{Evidência}{Saída serial do \texttt{benchmark}.}
+\linhaCT{Resultado obtido}{Em 05/12/2026, no nó a \SI{80}{\mega\hertz}, 64 vetores: diferença máxima chip contra Python de 0,000000 (embarcada) e 0,000001 (\enquote{antes}); latência de \SI{27.39}{\micro\second} (embarcada) e \SI{969.17}{\micro\second} (\enquote{antes}); \SI{6.42}{\micro\second} para os atributos; pilha: 0\,B acima da marca d'água já usada; \emph{heap} livre de \SI{244472}{\byte} antes e \SI{244208}{\byte} depois; tabelas de \SI{2400}{\byte} e \SI{247548}{\byte}; programa de \SI{883520}{\byte}. A primeira gravação, com a plataforma \texttt{espressif32} 9.0.0 que o PlatformIO baixou sem versão fixa, reiniciava em laço ao iniciar o BLE; com a plataforma fixada em 6.9.0, o \emph{firmware} seguiu normal depois do teste.}
+\linhaCT{Veredito}{\aprovado}
+\linhaCT{Evidência}{Saída serial do \texttt{benchmark}, \caminho{ensaios-ap3/ct26-benchmark.log}.}
 \end{quadroCT}
 
 \begin{quadroCT}{27}{aviso e comando de rega no aplicativo}
@@ -316,14 +316,14 @@ python gravador/gravador.py --saida ensaios/ct17.csv --eventos ensaios/ct17-even
 \end{quadroCT}
 
 \begin{quadroCT}{28}{campanha de 8 h com o modelo}
-\linhaCT{Requisito verificado}{\RF{01}, \RF{05}, \RF{14}, \RF{15}, \RNF{05}, \RNF{07}}
+\linhaCT{Requisito verificado}{\RF{01}, \RF{05}, \RF{07}, \RF{14}, \RF{15}, \RNF{05}, \RNF{07}}
 \linhaCT{Objetivo}{Rodar o sistema completo por \SI{8}{\hour}: nó com o modelo e o aplicativo como central.}
 \linhaCT{Material}{Nó com o \emph{firmware} \texttt{esp32dev}, ligado por USB a um notebook para registrar a serial; celular com o aplicativo. Um central por vez: com o aplicativo conectado, o gravador fica desligado.}
 \linhaCT{Procedimento}{O roteiro da Seção~\ref{sec:campanha-ap3}: registrar a serial com \texttt{pio} \texttt{device} \texttt{monitor} \texttt{-f} \texttt{log2file}; registrar uma rega no aplicativo no começo; deixar \SI{8}{\hour}; apertar EN uma vez no meio; no fim, contar as leituras da serial e comparar com a chance mostrada no aplicativo.}
 \linhaCT{Resultado esperado}{Mediana do período entre 54 e \SI{66}{\second}; completude $\geq$ 90\,\%; campos ausentes $\leq$ 5\,\%; byte 19 igual ao \texttt{prob\_pct} da serial; índice restaurado depois do EN.}
-\linhaCT{Resultado obtido}{\pendente{rodar a campanha de 8 h}}
-\linhaCT{Veredito}{\naoverificado}
-\linhaCT{Evidência}{Registro serial da campanha; capturas do aplicativo.}
+\linhaCT{Resultado obtido}{Em 05/12/2026, com a equipe fora de casa, o notebook fez o papel do aplicativo: escreveu o \texttt{03} pelo BLE às 10:34:29 e rodou o \texttt{gravador.py} como central; a serial foi registrada com a hora do notebook (\caminho{ensaios-ap3/registrar_serial.py}) e o EN foi um pulso na linha RTS às 14:29:02. Gravador de 10:34:52 a 18:44:43 (\SI{8.16}{\hour}): 490 pacotes de 490 esperados, todos de \SI{20}{\byte}; mediana de \SI{60.2}{\second}; completude de 100,0\,\%; 0 campos ausentes; 1 seq faltando, a primeira depois do EN. Antes da rega, o byte 19 veio \texttt{0xFF}; depois, 2\,\%, e ficou entre 0 e 2\,\% até o fim. O byte 19 foi igual ao \texttt{prob\_pct} da serial em 403 de 403 pacotes com linha correspondente; os outros 87 caíram depois das 17:18:22, quando o conversor USB reconectou e o registro serial parou. A serial teve 413 linhas de dados, todas com 9 campos num leitor de CSV. Depois do EN: \texttt{\# indice restaurado: ativo=1, 3.8 h desde a rega, 9.1 kPa.h}, e o índice seguiu de onde estava. O histórico de regas ficou em 0, como previsto: a primeira rega só liga a contagem.}
+\linhaCT{Veredito}{\parcial{} (o aplicativo não foi o central)}
+\linhaCT{Evidência}{\caminho{ensaios-ap3/}: \texttt{campanha-serial.log}, \texttt{mensagens.csv}, \texttt{eventos.csv}, \texttt{qualidade.txt} e \texttt{diario.txt}.}
 \end{quadroCT}
 
 \begin{quadroCT}{29}{o modelo sobre os dados reais da AP2}
