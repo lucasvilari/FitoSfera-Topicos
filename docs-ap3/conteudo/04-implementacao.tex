@@ -1,0 +1,435 @@
+% =====================================================================
+%  Capítulo 4 — Implementação
+% =====================================================================
+\chapter{Implementação}
+\label{cap:implementacao}
+\rubricaFuncionalidade
+
+\section{Montagem}
+
+O protótipo continua numa protoboard. O ESP32 DevKit V1 ocupa as linhas
+A a I, na posição mais à esquerda, com o conector USB para fora e a
+trilha azul (GND) para baixo. O DHT11 fica em J45 e o BH1750 em J55--59,
+no lugar do antigo módulo fotorresistor. Todas as ligações usam fios
+macho-macho. A Figura~\ref{fig:montagem} mostra o esquema, e a
+Tabela~\ref{tab:ligacoes} lista cada fio como está na bancada
+(\caminho{firmware/intrucoes_montagem.md}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.2cm, y=1.2cm, font=\sffamily\scriptsize,
+  fio/.style={thick},
+  cor/.style={font=\sffamily\tiny},
+  no/.style={circle, fill, inner sep=1.1pt}]
+  % ESP32: pinos na borda direita
+  \draw[thick] (0,0) rectangle (3.6,4.4);
+  \node[font=\sffamily\small\bfseries] at (1.8,4.05) {ESP32 DevKit V1};
+  \node[anchor=east] at (3.55,3.6) {D18 / GPIO18};
+  \node[anchor=east] at (3.55,2.6) {D21 / GPIO21 (SDA)};
+  \node[anchor=east] at (3.55,2.0) {D22 / GPIO22 (SCL)};
+  \node[anchor=east] at (3.55,1.0) {3V3};
+  \node[anchor=east] at (3.55,0.4) {GND};
+  % DHT11
+  \draw[thick] (5.0,3.0) rectangle (7.6,4.4);
+  \node[font=\sffamily\scriptsize\bfseries] at (6.3,4.1) {DHT11};
+  \node[anchor=west] at (5.05,3.6) {DATA};
+  \node[anchor=south] at (5.6,3.0) {VCC};
+  \node[anchor=south] at (7.0,3.0) {GND};
+  % BH1750
+  \draw[thick] (9.0,1.6) rectangle (12.4,3.3);
+  \node[font=\sffamily\scriptsize\bfseries] at (10.7,3.05) {BH1750 (GY-302)};
+  \node[anchor=west] at (9.05,2.6) {SDA};
+  \node[anchor=west] at (9.05,2.0) {SCL};
+  \node[anchor=south] at (10.3,1.6) {VCC};
+  \node[anchor=south] at (11.6,1.6) {GND};
+  \node[anchor=east, cor] at (12.35,2.3) {ADDR solto: \texttt{0x23}};
+  % Sinais
+  \draw[fio] (3.6,3.6) -- node[cor, above]{amarelo} (5.0,3.6);
+  \draw[fio] (3.6,2.6) -- (9.0,2.6) node[cor, above, pos=0.88]{verde};
+  \draw[fio] (3.6,2.0) -- (9.0,2.0) node[cor, above, pos=0.88]{branco};
+  % Trilhas da protoboard
+  \draw[fio, red!70!black] (3.6,1.0) -- (12.4,1.0);
+  \draw[fio, blue!70!black] (3.6,0.4) -- (12.4,0.4);
+  \node[cor, above] at (8.4,1.0) {trilha 3V3 (Z6)};
+  \node[cor, below] at (8.4,0.4) {trilha GND (K1)};
+  \draw[fio] (5.6,3.0) -- (5.6,1.0) node[no]{};
+  \node[cor, left] at (5.6,1.5) {cinza};
+  \draw[fio] (7.0,3.0) -- (7.0,0.4) node[no]{};
+  \node[cor, right] at (7.0,1.5) {roxo};
+  \draw[fio] (10.3,1.6) -- (10.3,1.0) node[no]{};
+  \node[cor, left] at (10.3,1.3) {preto};
+  \draw[fio] (11.6,1.6) -- (11.6,0.4) node[no]{};
+  \node[cor, right] at (11.6,1.3) {marrom};
+  \node[anchor=north west, align=left, text width=14.6cm] at (0,-0.2)
+    {USB \SI{5}{\volt} (carregador) $\rightarrow$ regulador da placa $\rightarrow$ \SI{3.3}{\volt} nos pinos 3V3 e GND; fio vermelho do 3V3 à trilha Z6 e azul do GND à trilha K1};
+\end{tikzpicture}
+\caption{Esquema elétrico do protótipo da AP2. As cores nos rótulos são as dos fios}
+\label{fig:montagem}
+\fonte{Elaborada pela equipe a partir de \texttt{firmware/intrucoes\_montagem.md}.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Tabela de ligações}
+\label{tab:ligacoes}
+\footnotesize
+\begin{tabular}{@{}L{3.6cm}L{3.4cm}L{4.4cm}L{1.8cm}@{}}
+\toprule
+\textbf{De} & \textbf{Para} & \textbf{Observação} & \textbf{Fio} \\
+\midrule
+Pino 3V3 da placa & trilha vermelha (Z6) & alimenta os dois módulos & vermelho \\
+Pino GND da placa & trilha azul (K1) & referência comum & azul \\
+DHT11 --- DATA & D18 (GPIO18) & módulo em J45 & amarelo \\
+DHT11 --- VCC & trilha vermelha & \SI{3.3}{\volt}, não VIN & cinza \\
+DHT11 --- GND & trilha azul & & roxo \\
+BH1750 --- SDA & D21 (GPIO21) & módulo em J55--59 & verde \\
+BH1750 --- SCL & D22 (GPIO22) & & branco \\
+BH1750 --- VCC & trilha vermelha & \SI{3.3}{\volt}, não VIN & preto \\
+BH1750 --- GND & trilha azul & & marrom \\
+BH1750 --- ADDR & sem ligação & endereço \texttt{0x23} & --- \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe.}
+\end{table}
+
+Os dois módulos ficam no \SI{3.3}{\volt}: nenhuma entrada do ESP32
+tolera \SI{5}{\volt} \cite{espressif2023}, e assim nem o DATA do DHT11
+nem o SDA/SCL do BH1750 passam de \SI{3.3}{\volt}. O DHT11 de três
+pinos traz o \emph{pull-up} na placa, e o módulo GY-302 costuma trazer os
+do I\textsuperscript{2}C; o barramento funcionou sem resistor externo
+(o \texttt{0x23} aparece na varredura).
+A verificação da montagem é a primeira linha da serial: \texttt{\# I2C:
+0x23}. Saíram da montagem da AP1 os três LEDs, os três resistores de
+\SI{220}{\ohm}, o fio laranja de aterramento dos LEDs e o módulo
+fotorresistor.
+
+\section{Estrutura do firmware}
+\label{sec:firmware}
+
+O \emph{firmware} é C++ sobre o \emph{framework} Arduino, compilado pelo
+PlatformIO no ambiente \texttt{esp32dev}. As bibliotecas são
+\texttt{adafruit/\allowbreak DHT sensor library@\textasciicircum{}1.4.6},
+\caminho{claws/BH1750@^1.3.0} e
+\caminho{h2zero/NimBLE-Arduino@^1.4.3}
+\cite{adafruitdht,nimblearduino}. O laço está em
+\caminho{firmware/src/main.cpp} (389 linhas); o acumulador do modelo em
+\caminho{firmware/include/indice_secagem.h} (71 linhas) e o modelo,
+gerado, em \caminho{firmware/include/modelo_rega.h}. Compilado no
+ambiente \texttt{esp32dev}, usa \SI{35860}{\byte} de RAM estática
+(10,9\,\%) e \SI{624061}{\byte} de \emph{flash} (47,6\,\%): o modelo, a
+NVS e o código novo somaram \SI{7.5}{\kilo\byte} ao \emph{firmware} da
+AP2. O nó passa pelos estados abaixo, que são os mesmos do orçamento de
+energia (Apêndice~\ref{ap:energia}):
+
+\begin{description}[style=nextline, leftmargin=1.2cm, font=\normalfont\bfseries]
+  \item[inicialização] uma vez, no \texttt{setup()}: reduz a CPU para
+    \SI{80}{\mega\hertz}, sorteia o id do reinício, varre o
+    I\textsuperscript{2}C, restaura o índice de secagem da NVS, inicia o
+    DHT11 e o BH1750 e começa a anunciar como \texttt{FitoSfera}. A primeira leitura sai \SI{2}{\second} depois,
+    tempo de o DHT11 estabilizar.
+  \item[aguarda] o \texttt{loop()} trata uma confirmação pendente e volta
+    enquanto não chega a hora da próxima leitura nem um pedido do central.
+    O BLE continua anunciando ou conectado. Ocupa quase todo o ciclo de
+    \SI{60}{\second}. Uma rega avisada pelo central (\texttt{03}) é tratada
+    aqui: o índice entra no histórico, zera e vai para a NVS.
+  \item[mede] lê o DHT11 (cerca de \SI{25}{\milli\second}) e o BH1750
+    (cerca de \SI{100}{\milli\second}) e soma a luz na integral.
+  \item[nova tentativa] se algum sensor falhou e ainda há tentativa,
+    agenda a próxima medida para dali a \SI{5}{\second}, até 3 vezes.
+  \item[infere] com a leitura completa, soma o passo aos 6 atributos e roda
+    o modelo; a cada \SI{10}{\minute}, grava o índice na NVS
+    (Seção~\ref{sec:inferencia}).
+  \item[envia] monta o pacote de \SI{20}{\byte}, atualiza a característica
+    de leitura, notifica se há central inscrito e escreve a linha CSV na
+    serial. Volta para \emph{aguarda}.
+\end{description}
+
+\begin{lstlisting}[style=arduino,
+  caption={Laço principal de \texttt{firmware/src/main.cpp}: hora marcada, pedido do central e nova tentativa},
+  label={lst:laco}]
+void loop() {
+  tratarConfirmacao();
+  tratarRega();                                                  // comando 03
+
+  bool pedido = pedidoDoApp;
+  if (!pedido && (long)(millis() - proximaLeitura) < 0) return;  // AGUARDA
+  pedidoDoApp = false;
+
+  float temp = dht.readTemperature();                            // MEDE
+  float umid = dht.readHumidity();
+  if (!luzOk && (luzOk = iniciarLuz())) Serial.println("# BH1750 encontrado");
+  float lux = medirLuz();
+  integrarLuz(lux);
+
+  bool completo = !isnan(temp) && !isnan(umid) && !isnan(lux);
+  if (!completo && tentativas < MAX_TENTATIVAS) {                // NOVA TENTATIVA
+    tentativas++;
+    proximaLeitura = millis() + REPETICAO_MS;                    // 5 s
+    return;
+  }
+  tentativas = 0;
+  proximaLeitura = millis() + INTERVALO_MS;                      // 60 s
+
+  if (completo) atualizarModelo(temp, umid, lux);                // INFERE
+  bool enviado = enviarPacote(temp, umid, lux);                  // ENVIA
+  // ... linha CSV na serial
+}
+\end{lstlisting}
+
+Três detalhes do laço decidem o comportamento:
+
+\begin{itemize}
+  \item a comparação \texttt{(long)(millis()} \texttt{-} \texttt{proximaLeitura)} \texttt{<} \texttt{0}
+    continua certa quando \texttt{millis()} volta a zero, depois de cerca
+    de 49,7 dias;
+  \item um pedido do central mede na hora e \emph{reinicia} o relógio do
+    ciclo: a próxima leitura periódica sai \SI{60}{\second} depois do
+    pedido. Por isso, depois de cada reconexão, a grade do conjunto de
+    dados se desloca (Seção~\ref{sec:qualidade});
+  \item o BH1750 é procurado de novo a cada ciclo, então um módulo que
+    se solta e volta é reencontrado sem reiniciar o nó.
+\end{itemize}
+
+A linha CSV da serial tem 9 campos: \texttt{tempo\_s, temp\_c,
+umidade\_pct, lux, lux\_min\_acum, seg\_sem\_sucesso, indice\_kpah,
+prob\_pct, enviado}. Ela serve à depuração na bancada.
+
+\section{Firmware de comunicação}
+\label{sec:fw-comunicacao}
+
+\noindent\textbf{Estados da conexão.} Do lado do nó, o enlace tem três estados.
+\emph{Anunciando}: sem central, o NimBLE anuncia o nome \texttt{FitoSfera}
+e o UUID do serviço; o nó continua medindo a cada \SI{60}{\second},
+incrementa a sequência e acumula a luz, mas não notifica ninguém (a serial
+mostra \texttt{sem} \texttt{celular}). \emph{Conectado}: um central conectou; o
+NimBLE para de anunciar, porque o nó aceita um central por vez.
+\emph{Inscrito}: o central assinou a notificação da característica de
+leitura. A transição para \emph{inscrito} dispara uma medida imediata,
+que entrega a luz acumulada enquanto o central estava fora.
+
+\begin{lstlisting}[style=arduino,
+  caption={Reconexão e assinatura: quem volta a anunciar e quem dispara a medida},
+  label={lst:callbacks}]
+class CallbacksDoServidor : public NimBLEServerCallbacks {
+  // Um só celular por vez: o NimBLE para de anunciar ao conectar e volta ao desconectar
+  void onDisconnect(NimBLEServer*) override { NimBLEDevice::startAdvertising(); }
+};
+
+class CallbacksDaLeitura : public NimBLECharacteristicCallbacks {
+  void onSubscribe(NimBLECharacteristic*, ble_gap_conn_desc*, uint16_t subValue) override {
+    if (subValue & 1) pedidoDoApp = true;
+  }
+};
+\end{lstlisting}
+
+\noindent\textbf{Reconexão.} Quem reconecta é o central: o nó só volta a
+anunciar, no \emph{callback} de desconexão. O gravador procura o nó por
+até \SI{20}{\second}, com espera de \SI{2}{\second} dobrando até
+\SI{60}{\second} entre buscas sem sucesso (Seção~\ref{sec:gravador}).
+Assim, depois de o nó voltar a anunciar, a reconexão leva no máximo cerca
+de \SI{80}{\second} (\RF{10}).
+
+\noindent\textbf{Confirmação.} O \emph{callback} de escrita na característica de
+comando só copia a sequência e liga uma bandeira; o \texttt{loop()} decide
+(Listagem~\ref{lst:confirmacao}). Uma confirmação de uma sequência que não
+é a do pacote em espera é ignorada, para que uma confirmação atrasada não
+zere o contador de um pacote que ninguém recebeu.
+
+\begin{lstlisting}[style=arduino,
+  caption={Só a confirmação do pacote em espera conta como sucesso},
+  label={lst:confirmacao}]
+void tratarConfirmacao() {
+  if (!confirmacaoRecebida) return;
+  confirmacaoRecebida = false;
+  if (aguardandoConfirmacao && confirmacaoSeq == seqAguardando) {
+    aguardandoConfirmacao = false;
+    ultimoSucessoMs = millis();      // zera os segundos sem sucesso
+  }
+}
+\end{lstlisting}
+
+\noindent\textbf{Fila local.} Não há fila de leituras (\DP{8}). O que sobrevive a
+uma desconexão é a integral da luz (\texttt{luxSegundos}, em
+\texttt{double}, enviada como lux$\times$min em \texttt{uint32}) e a
+contagem de sequência, que continua andando sem central. A sequência é que
+permite ao \texttt{qualidade.py} dizer \enquote{o nó mediu 7 vezes e
+ninguém recebeu}, em vez de só \enquote{faltou meia hora}.
+
+\noindent\textbf{Hora e NTP.} O nó não tem relógio nem NTP (\DP{10}). Toda hora do
+conjunto de dados é a de chegada no gravador. O pacote leva o id do
+reinício, sorteado com \texttt{esp\_random()} a cada \texttt{setup()},
+para que o central saiba que a sequência e o acumulado recomeçaram.
+
+\noindent\textbf{Testamento.} O BLE não tem testamento como o MQTT. O equivalente
+tem duas partes. Quando o nó perde a energia, o enlace cai por
+\emph{timeout} de supervisão e o gravador recebe a desconexão, que anota em
+\texttt{eventos.csv} (\RNF{08}). Quando o nó trava com o rádio de pé, o
+enlace continua, mas os pacotes param: o gravador derruba a conexão depois
+de dois períodos mais \SI{30}{\second} sem pacote (\SI{150}{\second} com o
+período de agora; eram \SI{630}{\second} na AP2) e anota \texttt{silencio}.
+
+\section{O gravador}
+\label{sec:gravador}
+
+A disciplina não tinha gravador BLE, então a equipe escreveu um
+(\caminho{gravador/gravador.py}, Python 3 com a biblioteca
+\texttt{bleak} \cite{bleak}). Ele faz o papel do aplicativo: procura o nó, conecta,
+assina a notificação e, a cada pacote, grava e confirma. O decodificador
+está em \caminho{gravador/protocolo.py}, compartilhado com o
+\texttt{qualidade.py} e testado contra os três pacotes de exemplo do
+README (\texttt{python3} \texttt{-m} \texttt{unittest} \texttt{discover} \texttt{gravador}, 10 testes).
+
+\begin{lstlisting}[style=arduino, language=Python,
+  caption={O gravador grava antes de confirmar (\texttt{gravador/gravador.py})},
+  label={lst:gravador}]
+def ao_notificar(_caracteristica, dados):
+    seq = self.guardar(endereco, dados)   # escreve a linha e faz fsync
+    if seq is not None:
+        confirmar.put_nowait(seq)         # só então entra na fila de confirmação
+
+# ... no laço da sessão
+await cliente.write_gatt_char(protocolo.UUID_COMANDO,
+                              protocolo.comando_confirmar(seq), response=True)
+\end{lstlisting}
+
+Três escolhas do gravador decidem o que se perde:
+
+\begin{itemize}
+  \item \textbf{\emph{Flush} a cada linha.} Cada linha vai para o disco com
+    \texttt{fsync} antes de a confirmação sair. Se o computador desligar,
+    perde-se no máximo o pacote que estava chegando, e esse pacote não foi
+    confirmado.
+  \item \textbf{Arquivo só de acréscimo.} Se o gravador parar e voltar, ele
+    continua o mesmo \texttt{mensagens.csv}. Uma linha repetida (por
+    exemplo, se o mesmo pacote chegar duas vezes) é descartada depois, pelo
+    \texttt{qualidade.py}, que compara os bytes do pacote.
+  \item \textbf{Eventos separados das leituras.} Conexões, quedas, RSSI de
+    cada busca e erros vão para \texttt{eventos.csv}. É dele que sai a
+    explicação de cada lacuna.
+\end{itemize}
+
+Na \rotuloAP\ o gravador passou a aceitar os dois pacotes, de 19 e de
+\SI{20}{\byte}, com a coluna nova \texttt{prob\_pct}, e o período padrão
+do \texttt{qualidade.py} passou a \SI{60}{\second}
+(\texttt{-{}-periodo} \texttt{300} reanalisa a campanha da AP2). São 11
+testes automáticos, todos passando (\CT{30}).
+
+\section{O aplicativo como central}
+\label{sec:app}
+
+O aplicativo FitoSfera (React Native com Expo, em TypeScript) entrou no
+repositório na \rotuloAP, na pasta \caminho{aplicativo/}. O
+\emph{firmware} que ele usa é o da pasta \caminho{firmware/}, na raiz:
+o aplicativo não tem cópia própria. A arquitetura dele é em camadas
+(domínio, aplicação, infraestrutura e apresentação), com portas e
+adaptadores, e o BLE é um adaptador como outro qualquer. As mudanças da
+\rotuloAP\ foram cinco, cada uma com testes:
+
+\begin{itemize}
+  \item \textbf{Decodificador} (\caminho{DecodificadorDoPacote.ts}): aceita
+    o pacote de \SI{20}{\byte} e põe a chance em
+    \texttt{Leitura.probabilidadeDeRega}, de 0 a 1; \texttt{0xFF} vira
+    ausência. Os pacotes de 8 e 19 bytes continuam aceitos.
+  \item \textbf{Comando de rega} (\caminho{ClienteBlePlx.ts},
+    \caminho{SensorBluetooth.ts}): \texttt{informarRega()} escreve
+    \texttt{[0x03]} com resposta. Sem conexão, o aviso fica pendente e sai
+    logo depois da próxima conexão, antes do pedido de leitura; se a
+    escrita falhar, tenta de novo na conexão seguinte.
+  \item \textbf{Registro da rega} (\caminho{RegistrarRega.ts}): uma rega de
+    agora, ou de hoje pelo campo de data, avisa o sensor do jardim da
+    planta. Uma rega de outro dia não mexe no sensor, porque o índice já
+    seguiu contando desde então. Se o sensor falhar, a rega continua
+    registrada.
+  \item \textbf{Aviso} (\caminho{AvaliarLeitura.ts},
+    \caminho{RegaPeloModelo.ts}): na verificação periódica, uma chance
+    acima de 0,32, o mesmo limiar do \emph{firmware}, gera a notificação
+    \enquote{\emph{\textless apelido\textgreater} provavelmente precisa de
+    água}, com a porcentagem no corpo. O aviso é lembrado até a chance
+    cair, então sai uma vez por ciclo de rega, e respeita a janela de
+    horário de lembretes da pessoa.
+  \item \textbf{Tela da planta}: abaixo das condições, a linha
+    \enquote{Chance de o vaso já precisar de água: 47\,\%}, com a
+    explicação de que é uma estimativa do sensor.
+\end{itemize}
+
+A verificação de tipos passa sem erro e a suíte do aplicativo tem 124
+arquivos e \num{1257} testes, todos passando, 16 deles novos nesta entrega
+(\CT{27}). Desfazer uma rega no aplicativo apaga o registro, mas não
+desfaz o \texttt{03} que o nó já recebeu.
+
+\section{Tratamento do sinal}
+\label{sec:sinal}
+
+O DHT11 entrega temperatura e umidade em unidades de engenharia; o
+\emph{firmware} só converte para centésimos, com arredondamento, para
+caber em inteiros de 16 bits. O BH1750 entrega lux, já com a correção do
+MTreg feita pela biblioteca. Não há filtragem nem média: com uma leitura a
+cada minuto, uma média móvel atrasaria a série sem ganho para uma
+grandeza que muda em horas. O único processamento é a integral da luz, por
+trapézios:
+\[
+  \textstyle L_{\text{acum}} \mathrel{+}= \frac{\ell_{k-1} + \ell_k}{2}\,(t_k - t_{k-1}),
+  \qquad \text{se } t_k - t_{k-1} \leq \SI{15}{\minute},
+\]
+em lux$\times$segundo, enviada dividida por 60. Um intervalo maior que
+\SI{15}{\minute} sem leitura de luz (sensor solto) fica fora da soma: o
+dado falta em vez de ser inventado.
+
+\section{Comportamento em falha}
+\label{sec:falha}
+
+\begin{itemize}
+  \item \textbf{Um sensor devolve lixo.} O DHT11 devolve NaN quando o
+    \emph{checksum} falha; o BH1750 devolve valor negativo. O nó tenta de
+    novo a cada \SI{5}{\second}, até 3 vezes, e então envia o que tiver,
+    com \texttt{0x8000} na temperatura, \texttt{0xFFFF} na umidade ou
+    \texttt{0xFFFFFFFF} na luz. A falha de um sensor não descarta os
+    outros, o que corrige a falha 4 da AP1.
+  \item \textbf{A alimentação cai.} O nó perde a integral da luz e a
+    sequência. Quando volta, sorteia um id de reinício novo, a sequência
+    recomeça em 1 e o acumulado em 0; o aplicativo e o
+    \texttt{qualidade.py} reconhecem o reinício e não o confundem com
+    perda.
+  \item \textbf{O central some.} O nó volta a anunciar e continua medindo.
+    Temperatura e umidade dessas medidas se perdem; a luz não (\DP{8}).
+  \item \textbf{Como alguém descobre que o sistema parou.} Pelo gravador:
+    o evento \texttt{desconectado} quando o nó cai e \texttt{silencio}
+    quando ele trava. No produto, pelo aplicativo, que verá o campo de
+    segundos sem sucesso crescer ou deixará de receber pacotes.
+\end{itemize}
+
+\section{Repositório}
+
+\noindent Repositório: \url{\repositorioEquipe}\\
+\emph{Commit} correspondente a esta entrega: \texttt{\commitEntrega}
+(o da AP2 foi \texttt{6343e00})
+
+\begin{lstlisting}[style=terminal, caption={Estrutura do repositório na AP3}, label={lst:repo}]
+README.md                  visao geral e estado da validacao
+firmware/                  projeto PlatformIO do no (o app usa este)
+  platformio.ini           ambientes esp32dev e benchmark
+  src/main.cpp             laco, BLE, indice e modelo (389 linhas)
+  include/indice_secagem.h atributos desde a rega (espelha ia/atributos.py)
+  include/modelo_rega.h    floresta embarcada (gerado por ia/exportar.py)
+  include/benchmark.h      latencia, pilha e concordancia no chip
+ia/                        pipeline de dados e modelo
+  baixar_clima.py          ERA5 de Teresina -> dados/clima_teresina.csv
+  simulador.py             balanco hidrico de 18 vasos -> rotulos
+  treinar.py, quantizar.py validacao por vaso, poda e quantizacao
+  avaliar_campanha.py      teste fora da distribuicao (campanha da AP2)
+  exportar.py              cabecalhos C para firmware/include/
+  resultados/, modelos/    metricas, figuras e modelos treinados
+aplicativo/                app FitoSfera (React Native/Expo)
+gravador/                  central BLE das campanhas (19 e 20 bytes)
+dados/                     campanha de 24 h da AP2
+ensaios/                   evidencias dos ensaios da AP2
+docs/, docs-ap3/           fontes LaTeX dos relatorios da AP2 e da AP3
+\end{lstlisting}
+
+Em relação à AP2, entraram as pastas \caminho{ia/} e
+\caminho{aplicativo/}. O aplicativo veio do repositório em que a equipe o
+desenvolve, sem o que era só da outra disciplina (regras de contribuição,
+integração contínua) e sem a cópia própria do \emph{firmware}. O
+\emph{firmware} não tem credenciais: o BLE não usa senha de rede nem
+\emph{broker}, então não há \texttt{secrets.h} nem
+\texttt{secrets.example.h}.

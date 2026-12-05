@@ -1,0 +1,80 @@
+% =====================================================================
+%  Capítulo 9 — Limitações e próximo ciclo
+% =====================================================================
+\chapter{Limitações e próximo ciclo}
+\label{cap:conclusao}
+\rubricaComunicacao
+
+\section{Limitações conhecidas}
+
+\begin{itemize}
+  \item \textbf{Rótulos simulados.} O modelo aprendeu com um balanço hídrico
+    de vasos simulados (\DP{13}), com FAO-56, coeficientes fixos e um
+    jardineiro simulado. Nenhum vaso real foi pesado. Se a planta do
+    usuário perde água de outro jeito, o F1 de 0,563 não vale para ela.
+  \item \textbf{Clima de reanálise, sensor no quarto.} O treino usa
+    temperatura, umidade e radiação do ERA5 a \SI{2}{\metre} do chão; o nó
+    mede perto da planta, com um DHT11 que aquece ao sol. A conversão de
+    radiação em lux é aproximada. O \CT{29} mostrou o efeito: aviso cedo.
+  \item \textbf{A personalização precisa de três regas.} Até lá, o índice
+    relativo usa uma referência fixa de \SI{60}{\kilo\pascal\cdot\hour}, e o
+    modelo é tão bom quanto a regra fixa num vaso que não se parece com a
+    média.
+  \item \textbf{A rega depende do usuário.} O índice só zera quando o
+    aplicativo manda \texttt{03}. Rega esquecida no aplicativo vira aviso
+    falso; rega registrada de outro dia não zera o nó.
+  \item \textbf{Nada medido no chip.} Latência, pilha e a campanha de
+    \SI{8}{\hour} (\CT{26} e \CT{28}) estão pendentes. O espaço e a
+    concordância com o Python foram verificados no PC.
+  \item \textbf{Sem segurança no BLE.} Continua sem pareamento: qualquer
+    central ao alcance pode escrever \texttt{03} e zerar o índice
+    (Seção~\ref{sec:operacao}).
+  \item \textbf{Herdadas da AP2.} Sem central não há temperatura e umidade
+    guardadas (\DP{8}); a hora é do central (\DP{10}); a corrente média
+    segue estimada.
+\end{itemize}
+
+\section{O que entra no próximo ciclo}
+\label{sec:proximo-ciclo}
+
+O próximo passo é trocar a simulação por um vaso de verdade. A equipe
+propõe:
+
+\begin{enumerate}
+  \item gravar o nó, rodar o \texttt{benchmark} e a campanha de
+    \SI{8}{\hour}, e fechar os 11 requisitos que dependem do chip;
+  \item uma campanha de duas a quatro semanas com uma planta real, regas
+    registradas no aplicativo e o vaso pesado numa balança de cozinha
+    antes de cada rega, para ter rótulos medidos e comparar com a
+    simulação;
+  \item calibrar o simulador com essas pesagens (coeficiente da cultura,
+    fator de luz) e retreinar, mantendo a validação por vaso;
+  \item proteger o DHT11 do sol direto (um abrigo simples) e, se possível,
+    trocá-lo por um sensor com menos aquecimento próprio;
+  \item pareamento com \emph{bonding}, com escrita nos comandos só para o
+    central pareado;
+  \item enviar o modelo pelo aplicativo (atualização das tabelas por BLE),
+    para não precisar regravar o nó a cada retreino.
+\end{enumerate}
+
+\section{Divisão do trabalho}
+
+Na AP1, Lucas foi hardware, Gabriel foi \emph{firmware} e Matheus foi
+integração e documentação. Na AP2, Lucas foi \emph{firmware} e
+comunicação, Gabriel foi documentação e Matheus foi dados e integração.
+Na \rotuloAP, ninguém repete o papel da AP2.
+
+\begin{itemize}
+  \item \textbf{Lucas Vilarinho} (dados e modelo): pipeline de dados,
+    simulador de rótulos, treino, otimização e exportação do modelo, e a
+    integração do aplicativo FitoSfera ao repositório.
+    \pendente{confirmar}
+  \item \textbf{Gabriel Araújo} (\emph{firmware} e integração): acumulador
+    e modelo no \emph{firmware}, comando de rega, NVS e ambiente de
+    \emph{benchmark}. \pendente{confirmar}
+  \item \textbf{Matheus Carneiro} (documentação e testes): relatório,
+    testes do gravador e do aplicativo, e o roteiro da campanha de
+    \SI{8}{\hour}. \pendente{confirmar}
+\end{itemize}
+
+\imprimirTabelaIntegrantes

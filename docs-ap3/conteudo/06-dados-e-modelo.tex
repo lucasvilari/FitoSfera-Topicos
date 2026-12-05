@@ -1,0 +1,433 @@
+% =====================================================================
+%  Capítulo 6 — Dados, modelo e inferência embarcada (só na AP3)
+% =====================================================================
+\chapter{Pipeline de dados, modelo e inferência embarcada}
+\label{cap:modelo}
+\rubricaFuncionalidade
+
+A proposta de IA da equipe pede que o FitoSfera responda a uma pergunta
+só: \enquote{este vaso já precisa de água?}. A resposta vem de um índice
+de secagem, a soma do déficit de pressão de vapor (VPD) desde a última
+rega, e de mais quatro atributos, comparados com uma regra fixa. Este
+capítulo vai do dado bruto ao modelo rodando no ESP32. Os scripts estão
+em \caminho{ia/}, o modelo exportado em \caminho{firmware/include/} e os
+números deste capítulo saem de \caminho{ia/resultados/metricas.json} no
+\emph{commit} \texttt{\commitEntrega}.
+
+% ---------------------------------------------------------------------
+\section{Pipeline de dados}
+\label{sec:pipeline}
+
+\noindent\textbf{O problema dos rótulos.} O protótipo mede o ar, e não o
+substrato: não há sonda de umidade do solo nem balança sob o vaso
+(Capítulo~\ref{cap:problema}). Sem uma medida do que a planta tem de
+água, não há rótulo real, e a campanha da AP2 tem 24\,h de um único
+ambiente, sem nenhuma rega registrada. A equipe gerou os rótulos com um
+modelo físico de vaso alimentado por clima real (\DP{13}). Os passos do
+\emph{pipeline} são os da Figura~\ref{fig:pipeline}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  caixa/.style={draw, rounded corners=2pt, align=center, minimum height=1.0cm, inner sep=3pt, fill=white, text width=2.3cm},
+  seta/.style={-{Stealth[length=2mm]}, thick},
+]
+  \node[caixa] (era) at (0,0) {ERA5 horário\\Teresina, 2023--2025\\\texttt{baixar\_clima.py}};
+  \node[caixa] (sim) at (3.0,0) {balanço hídrico\\de 18 vasos\\\texttt{simulador.py}};
+  \node[caixa] (atr) at (6.0,0) {6 atributos\\desde a rega\\\texttt{atributos.py}};
+  \node[caixa] (tre) at (9.0,0) {GroupKFold\\por vaso\\\texttt{treinar.py}};
+  \node[caixa] (exp) at (12.0,0) {C int16/uint8\\\texttt{exportar.py}};
+  \node[caixa, text width=2.9cm] (cam) at (6.0,-1.8) {campanha da AP2\\(24\,h, real)\\\texttt{avaliar\_campanha.py}};
+  \draw[seta] (era) -- (sim);
+  \draw[seta] (sim) -- node[above]{rótulo} (atr);
+  \draw[seta] (atr) -- (tre);
+  \draw[seta] (tre) -- (exp);
+  \draw[seta] (cam) -- (atr);
+\end{tikzpicture}
+\caption{\emph{Pipeline} de dados e treino, da pasta \texttt{ia/}}
+\label{fig:pipeline}
+\fonte{Elaborada pela equipe.}
+\end{figure}
+
+\noindent\textbf{1. Clima.} Temperatura a \SI{2}{\metre}, umidade
+relativa e radiação de onda curta horárias da reanálise ERA5
+\cite{hersbach2020}, baixadas pela API de histórico do Open-Meteo
+\cite{openmeteo} para Teresina ($-5{,}09^\circ$, $-42{,}80^\circ$), de
+1/1/2023 a 30/11/2025: \num{25560} horas, com temperatura de 19,5 a
+\SI{40.8}{\celsius} e umidade de 15 a 100\,\%. São quase três anos, com
+três estações secas, o que a campanha da AP2 nunca daria. O arquivo
+(\SI{790}{\kilo\byte}) está no repositório.
+
+\noindent\textbf{2. Sincronização com o sensor.} O nó mede lux, e o ERA5
+dá radiação em \si{\watt\per\square\metre}. A conversão usa a eficácia
+luminosa aproximada da luz solar, \SI{120}{lux} por
+\si{\watt\per\square\metre}, vezes a fração de luz que chega à planta
+(1,0 ao sol, 0,35 à meia-sombra), com teto de \SI{120000}{lux}, o fundo
+de escala do BH1750 com MTreg = 31 (\DP{2}). Temperatura e umidade entram
+como estão. O passo do treino é de \SI{1}{\hour}; no chip, é o da
+leitura, \SI{60}{\second}. As integrais são as mesmas, só com passo
+menor.
+
+\noindent\textbf{3. Rotulagem.} Para cada hora, o simulador calcula a
+evapotranspiração de referência horária pela equação de Penman-Monteith
+do FAO-56 \cite{allen1998}, com vento fixo e saldo de radiação de
+$0{,}77\,R_s$. A água que o vaso perde é
+$K_c \cdot K_s \cdot ET_0 \cdot A$, em que $A$ é a área de copa
+(\SI{1}{\milli\metre} sobre \SI{1}{\square\metre} é \SI{1}{\litre}) e
+$K_s$ cai de 1 a 0 depois que a planta gasta metade da água disponível
+($p = 0{,}5$). O vaso é coberto, sem chuva. O \textbf{rótulo é 1} quando
+a depleção passa de $p$ vezes a água disponível: é o ponto em que o
+FAO-56 diz que o estresse hídrico começa. Os 18 vasos combinam três
+volumes (1,5, 3 e \SI{6}{\litre}), três substratos (12, 20 e 30\,\% de
+água disponível por volume) e duas exposições (sol e meia-sombra). O
+jardineiro simulado rega cedo em 30\,\% dos ciclos, quando a depleção
+chega a um valor sorteado entre 20 e 45\,\% da água disponível, e
+atrasado nos demais, de 0 a \SI{18}{\hour} depois de o vaso passar a
+precisar. Assim o conjunto tem os dois erros que a pessoa real comete. Um
+ciclo vai de 1,0 dia (\SI{1.5}{\litre}, arenoso, ao sol) a 8,3 dias
+(\SI{6}{\litre}, retentor, à meia-sombra).
+
+\noindent\textbf{4. Janela e atributos.} A janela não tem tamanho fixo:
+ela começa na última rega e cresce até a próxima. A escolha vem do
+fenômeno. A água que o vaso perdeu é a integral da demanda evaporativa
+desde que ele foi regado, e uma janela deslizante de, por exemplo,
+\SI{24}{\hour} esqueceria o primeiro dia de um ciclo de cinco. Não há
+sobreposição a escolher: cada amostra é o estado do ciclo naquela hora,
+e duas horas seguidas do mesmo ciclo são quase iguais. É por isso que a
+validação separa por vaso, e não por amostra (\DP{14}). Os atributos
+(Tabela~\ref{tab:atributos}) são os da proposta mais um, o índice
+relativo (\DP{15}). O VPD é calculado pela equação de Tetens, como na
+proposta:
+\[
+  e_s = 0{,}6108\,\exp\!\left(\frac{17{,}27\,T}{T + 237{,}3}\right),
+  \qquad
+  \mathrm{VPD} = e_s\left(1 - \frac{\mathrm{UR}}{100}\right)\ \text{kPa}.
+\]
+
+\begin{table}[H]
+\centering
+\caption{Atributos do modelo, acumulados desde a última rega registrada}
+\label{tab:atributos}
+\footnotesize
+\begin{tabular}{@{}L{3.2cm}L{6.4cm}L{4.4cm}@{}}
+\toprule
+\textbf{Atributo} & \textbf{Cálculo} & \textbf{Origem} \\
+\midrule
+\texttt{horas\_desde\_rega} & $\sum \Delta t$ (h) & proposta \\
+\texttt{soma\_vpd\_kpah} & $\sum \mathrm{VPD}\,\Delta t$ (kPa$\cdot$h): o índice de secagem & proposta \\
+\texttt{soma\_luz\_klxh} & $\sum (\ell/1000)\,\Delta t$ (klux$\cdot$h) & proposta \\
+\texttt{temp\_max\_c} & $\max T$ (\si{\celsius}) & proposta \\
+\texttt{horas\_vpd\_alto} & $\sum \Delta t$ com VPD $>$ \SI{1.5}{\kilo\pascal} (h) & proposta \\
+\texttt{indice\_rel} & índice de secagem $\div$ média do índice no momento das 3 últimas regas registradas (60\,kPa$\cdot$h até haver histórico) & equipe (\DP{15}) \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe, a partir de \caminho{ia/atributos.py}, espelhado em \caminho{firmware/include/indice_secagem.h}.}
+\end{table}
+
+\noindent\textbf{5. O conjunto.} São \num{460080} amostras horárias,
+\num{7815} ciclos de rega e 18 vasos. A classe positiva
+(\enquote{precisa de água}) tem 11,4\,\% das amostras, então a acurácia
+sozinha engana: um modelo que nunca avisa acerta 88,6\,\%.
+\caminho{ia/dados/amostras.csv} (\SI{38}{\mega\byte}) é regenerado em
+\SI{4}{\second} por \texttt{simulador.py} e fica fora do git.
+
+% ---------------------------------------------------------------------
+\section{Modelo e treinamento}
+\label{sec:treino}
+
+\begin{decisao}{Onde o modelo roda: no ESP32, e não num servidor}
+\alternativas{(a) MQTT até um servidor com o modelo em Python, como
+  previa a proposta de IA; (b) o modelo no aplicativo, no celular;
+  (c) o modelo no próprio ESP32.}
+\criterio{A \rotuloAP\ pede latência, RAM e \emph{flash} medidas no
+  dispositivo restrito. O nó só fala BLE (\DP{11}), sem WiFi nem
+  \emph{broker}.}
+\escolha{(c). O nó acumula os atributos a cada leitura, roda a floresta e
+  envia a probabilidade num byte do pacote. O aplicativo só mostra e
+  avisa.}
+\evidencia{(a) exigiria trocar o BLE por WiFi, ou pôr um
+  \emph{gateway} na casa, e voltar a ter senha de rede no nó, o que a
+  \DP{11} evitou. (b) funcionaria, mas o índice de secagem se perderia
+  sempre que o celular ficasse longe, porque as leituras sem central não
+  são guardadas (\DP{8}); no nó, o índice continua contando com ou sem
+  celular. As tabelas do modelo ocupam \SI{2400}{\byte}
+  (Tabela~\ref{tab:otimizacao}).}
+\consequencia{É um desvio da proposta, declarado aqui: não há MQTT nem
+  servidor. O modelo só muda com uma regravação do \emph{firmware}.}
+\end{decisao}
+
+\begin{decisao}{Rótulos gerados por simulação física}
+\alternativas{(a) rotular a campanha da AP2 à mão; (b) instrumentar vasos
+  reais (balança ou sonda capacitiva) e esperar semanas de regas;
+  (c) simular o balanço hídrico de vasos com clima real.}
+\criterio{Ter rótulos de \enquote{precisa de água} em vários vasos e
+  estações dentro do prazo, sem inventar a resposta.}
+\escolha{(c), com o FAO-56 e o clima ERA5 de Teresina.}
+\evidencia{(a) não tem o que rotular: a campanha não tem regas e mede um
+  ambiente só, por 24\,h. (b) é o certo, mas um ciclo de rega dura de 1 a
+  8 dias e o prazo da \rotuloAP\ não cobre vários vasos por várias
+  semanas. O FAO-56 é a referência da agronomia para a demanda
+  evaporativa \cite{allen1998}.}
+\consequencia{O modelo aprende a reproduzir o simulador, não uma planta
+  real. Todo número deste capítulo vale \enquote{se o vaso se comportar
+  como o modelo físico}. A validação com vasos reais é a primeira tarefa
+  do próximo ciclo (Seção~\ref{sec:proximo-ciclo}).}
+\end{decisao}
+
+\begin{decisao}{Validação por vaso (indivíduo), e não por amostra}
+\alternativas{(a) divisão aleatória das amostras; (b) por tempo (treino
+  em 2023--2024, teste em 2025); (c) GroupKFold com o vaso como grupo.}
+\criterio{O número tem de prever o que acontece com um vaso que o modelo
+  nunca viu, que é o caso de quem instala o FitoSfera em casa.}
+\escolha{(c), 6 dobras de 3 vasos. Como segunda leitura, (b) com o ano
+  como grupo, 3 dobras.}
+\evidencia{Em (a), horas vizinhas do mesmo ciclo cairiam no treino e no
+  teste. Em (b), os mesmos vasos aparecem nos dois lados. A floresta
+  grande mostra o efeito: F1 de 0,469 por vaso, enquanto a podada, que
+  decora menos, dá 0,563 por vaso e 0,585 por ano
+  (Tabela~\ref{tab:candidatos}).}
+\consequencia{O limiar de decisão de cada dobra é escolhido só com o
+  treino daquela dobra (o que maximiza o F1 no treino), para que o teste
+  não vaze para o limiar.}
+\end{decisao}
+
+\begin{decisao}{Atributo de personalização: o ritmo deste vaso}
+\alternativas{(a) só os cinco atributos de clima da proposta; (b) pedir
+  ao usuário o volume do vaso e o substrato; (c) aprender o ritmo do vaso
+  pelas regas que o usuário já registra.}
+\criterio{Só com o ar, o modelo não sabe se o vaso tem \SI{1.5}{\litre}
+  de areia ou \SI{6}{\litre} de substrato retentor, e esse vaso seca
+  oito vezes mais devagar.}
+\escolha{(c): \texttt{indice\_rel}, o índice de secagem atual dividido
+  pela média do índice no momento das 3 últimas regas.}
+\evidencia{Na primeira rodada, só com os atributos de clima, nenhum
+  candidato passou de F1 0,31 num vaso não visto (regressão logística
+  0,307, floresta 0,291, regra fixa 0,273). Com \texttt{indice\_rel}, a
+  floresta embarcada chega a 0,563. Na floresta \enquote{antes}, ele
+  responde por 58\,\% da importância.}
+\consequencia{O nó precisa que o usuário registre as regas: é o comando
+  \texttt{03} (Seção~\ref{sec:contrato-dados}). Até a primeira rega, o
+  modelo não opina, e até a quarta usa uma referência fixa de
+  \SI{60}{\kilo\pascal\hour}. Regas registradas cedo ou tarde demais
+  entram no histórico tal como foram.}
+\end{decisao}
+
+\noindent\textbf{Candidatos.} Cinco candidatos foram treinados com
+scikit-learn \cite{pedregosa2011} nas mesmas dobras
+(Tabela~\ref{tab:candidatos}): a regra fixa da proposta (alerta quando o
+índice de secagem passa de um limiar ajustado no treino), a mesma regra
+sobre o índice relativo, uma regressão logística com os 6 atributos e
+duas florestas aleatórias \cite{breiman2001}. A floresta
+\enquote{antes} tem 30 árvores de profundidade 10 e folhas de pelo menos
+50 amostras, em \texttt{float32}. A floresta \enquote{depois} é a
+embarcada: 3 atributos, 8 árvores de profundidade 5 e folhas de pelo
+menos 500 amostras, com limiares em \texttt{int16} e folhas em
+\texttt{uint8} (Seção~\ref{sec:otimizacao}). A proposta pede também as
+métricas por ciclo: \emph{acerto} é o primeiro alerta do ciclo sair no
+máximo \SI{3}{\hour} antes de o vaso passar a precisar; \emph{alerta
+desnecessário} é sair mais cedo que isso, ou num ciclo em que o
+jardineiro regou antes da necessidade; \emph{rega perdida} é o ciclo em
+que o vaso precisou e o modelo nunca avisou.
+
+\begin{table}[H]
+\centering
+\caption{Candidatos na validação por vaso (GroupKFold, 6 dobras, \num{460080} amostras, \num{7815} ciclos)}
+\label{tab:candidatos}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{4.1cm}R{1.2cm}R{1.2cm}R{1.6cm}R{1.3cm}R{1.5cm}R{1.4cm}@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Por amostra, classe \enquote{precisa}}} & \multicolumn{3}{c}{\textbf{Por ciclo}} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Candidato} & \textbf{Precisão} & \textbf{Revoc.} & \textbf{F1 $\pm$ dp} & \textbf{Acertos} & \textbf{Desneces.} & \textbf{Perdidas} \\
+\midrule
+Regra fixa (índice de secagem) & 0,179 & 0,578 & 0,273 $\pm$ 0,148 & 589 & \num{3536} & \num{2203} \\
+Regra personalizada (\texttt{indice\_rel}) & 0,507 & 0,693 & 0,586 $\pm$ 0,100 & \num{2353} & \num{1959} & \num{1397} \\
+Regressão logística (6 atributos) & 0,471 & 0,668 & 0,553 $\pm$ 0,106 & \num{2170} & \num{2010} & \num{1603} \\
+Floresta antes (30 árv., \texttt{float32}) & 0,434 & 0,509 & 0,469 $\pm$ 0,123 & \num{1632} & \num{1762} & \num{2339} \\
+\textbf{Floresta depois (embarcada)} & \textbf{0,508} & \textbf{0,632} & \textbf{0,563 $\pm$ 0,086} & \textbf{\num{2233}} & \textbf{\num{1743}} & \textbf{\num{1706}} \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe, a partir de \caminho{ia/resultados/metricas.json}. dp: desvio-padrão do F1 entre as 6 dobras.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Desempenho do modelo embarcado por classe (validação por vaso)}
+\label{tab:metricas}
+\footnotesize
+\begin{tabular}{@{}L{4.0cm}R{2.6cm}R{2.6cm}R{2.6cm}R{2.0cm}@{}}
+\toprule
+\textbf{Classe} & \textbf{Precisão} & \textbf{Revocação} & \textbf{F1} & \textbf{Amostras} \\
+\midrule
+não precisa de água & 0,951 & 0,921 & 0,936 & \num{407507} \\
+precisa de água     & 0,508 & 0,632 & 0,563 & \num{52573} \\
+\midrule
+média macro         & 0,729 & 0,777 & 0,750 & \num{460080} \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe. Acurácia de 0,888, contra 0,886 de um modelo que nunca avisa.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.42\textwidth]{figuras/matriz-regra-fixa.pdf}\hfill
+\includegraphics[width=0.42\textwidth]{figuras/matriz-floresta-depois.pdf}
+\caption{Matrizes de confusão na validação por vaso: regra fixa da proposta (à esquerda) e floresta embarcada (à direita)}
+\label{fig:matrizes}
+\fonte{Elaborada pela equipe, por \caminho{ia/treinar.py}.}
+\end{figure}
+
+\noindent\textbf{O que os números dizem.}
+\begin{itemize}
+  \item A regra fixa avisa em quase todo dia quente: 139 mil alertas
+    falsos e \num{3536} ciclos com alerta desnecessário. Um único limiar
+    não serve a vasos que secam em 1 ou em 8 dias.
+  \item A floresta embarcada corta pela metade as regas perdidas da regra
+    fixa (\num{1706} contra \num{2203}) e quase quadruplica os acertos, com
+    metade dos alertas desnecessários.
+  \item A regra personalizada, sobre o mesmo \texttt{indice\_rel}, fica a
+    0,02 de F1 da floresta, com mais revocação e mais alertas
+    desnecessários. A equipe manteve a floresta no chip porque ela dá uma
+    probabilidade graduada, que o aplicativo mostra (\enquote{chance de
+    47\,\%}), em vez de só \enquote{sim} ou \enquote{não}, e porque
+    aceita atributos novos sem mudar o código do nó. A diferença entre as
+    duas está dentro do desvio entre dobras, e isso também é declarado:
+    o ganho veio do atributo, mais do que do algoritmo.
+  \item O F1 varia de dobra para dobra ($\pm$ 0,086): os vasos à
+    meia-sombra, com menos de 6\,\% de amostras positivas, são os mais
+    difíceis.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Otimização para o dispositivo restrito}
+\label{sec:otimizacao}
+
+Três otimizações levaram a floresta \enquote{antes} à embarcada
+\cite{warden2019}:
+
+\begin{enumerate}
+  \item \textbf{Poda de atributos.} De 6 para 3 atributos
+    (\texttt{indice\_rel}, \texttt{temp\_max\_c} e
+    \texttt{horas\_vpd\_alto}), escolhidos pela validação por vaso: com
+    a regressão logística, numa amostra de um terço do conjunto, os pares
+    e trios com \texttt{indice\_rel} dão F1 de 0,555 a 0,580, e \texttt{soma\_luz\_klxh}, o segundo mais
+    importante na floresta grande, piora o resultado num vaso não visto,
+    porque identifica a exposição dos vasos do treino. O nó continua
+    calculando os 6, que custam microssegundos.
+  \item \textbf{Poda da floresta.} De 30 árvores de profundidade 10
+    (\num{27492} nós) para 8 árvores de profundidade 5 (472 nós), com
+    folhas de pelo menos 500 amostras.
+  \item \textbf{Quantização.} Cada atributo é multiplicado por uma escala
+    fixa ($32000 / (1{,}5 \times \text{máximo do treino})$) e
+    arredondado para \texttt{int16}; os limiares dos nós são guardados na
+    mesma escala, e a probabilidade de cada folha vira \texttt{uint8}
+    (0 a 255). Os filhos de cada nó cabem em \texttt{uint8}, porque
+    nenhuma árvore passa de 63 nós.
+\end{enumerate}
+
+A previsão quantizada da Tabela~\ref{tab:candidatos} não é uma
+aproximação: \caminho{ia/quantizar.py} percorre as árvores com os mesmos
+inteiros e a mesma comparação do código C. A floresta podada em
+\texttt{float32} e a quantizada dão a mesma matriz de confusão, com uma
+amostra de diferença em \num{460080}: a quantização não custou nada
+mensurável.
+
+\begin{table}[H]
+\centering
+\caption{Custo da otimização: antes e depois}
+\label{tab:otimizacao}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{4.4cm}R{2.6cm}R{2.6cm}R{2.6cm}@{}}
+\toprule
+\textbf{Métrica} & \textbf{Floresta antes} & \textbf{Embarcada} & \textbf{Variação} \\
+\midrule
+F1 da classe \enquote{precisa} (por vaso) & 0,469 & 0,563 & $+$0,094 \\
+Acurácia (por vaso) & 0,868 & 0,888 & $+$0,020 \\
+Atributos usados & 6 & 3 & $-$50\,\% \\
+Nós & \num{27492} & 472 & $-$98,3\,\% \\
+Tabelas na \emph{flash} (kB) & 247,5 & 2,4 & $-$99,0\,\% \\
+\emph{Firmware} inteiro na \emph{flash} (kB) & 876,8$^{a}$ & 624,1 & $-$28,8\,\% \\
+RAM estática do \emph{firmware} (kB) & 35,9 & 35,9 & 0 \\
+RAM de pico da inferência (pilha, B) & \pendente{benchmark} & \pendente{benchmark} & --- \\
+Latência de inferência (\si{\micro\second}, \SI{80}{\mega\hertz}) & \pendente{benchmark} & \pendente{benchmark} & --- \\
+Energia por inferência (\si{\micro\joule})$^{b}$ & \pendente{benchmark} & \pendente{benchmark} & --- \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe. Tamanhos das tabelas por \caminho{ia/exportar.py}; tamanhos do \emph{firmware} pelo PlatformIO. $^{a}$~Ambiente \texttt{benchmark}, com as duas florestas e os vetores de teste; o \emph{firmware} da AP2 tinha \SI{616.6}{\kilo\byte}. $^{b}$~Latência $\times$ \SI{3.3}{\volt} $\times$ \SI{45}{\milli\ampere} (corrente média \estimativa{}, Apêndice~\ref{ap:energia}).}
+\end{table}
+
+A poda melhorou o modelo, além de diminuí-lo: a floresta grande decorava
+os vasos do treino. A \emph{flash} não era o limite (o \emph{firmware}
+da AP2 usava 47\,\% dos \SI{1.3}{\mega\byte}), mas a floresta
+\enquote{antes} ocupa sozinha um quarto da partição de aplicação, e
+faltaria espaço para uma atualização pelo ar no futuro.
+
+% ---------------------------------------------------------------------
+\section{Inferência no dispositivo}
+\label{sec:inferencia}
+
+\noindent\textbf{Como o modelo foi embarcado.} \caminho{ia/exportar.py}
+gera \caminho{firmware/include/modelo_rega.h}: seis vetores
+\texttt{static} \texttt{const}, que o compilador põe na \emph{flash}, e
+a função \texttt{modeloProbabilidade()}, que quantiza a entrada, percorre
+as 8 árvores e devolve a média das folhas. Não há biblioteca de
+inferência nem alocação dinâmica: a pilha guarda 6 inteiros de 16 bits e
+alguns índices. O acumulador de \caminho{firmware/include/indice_secagem.h}
+é a mesma conta de \caminho{ia/atributos.py}, linha por linha.
+
+\noindent\textbf{O ciclo no nó.} A cada leitura completa (temperatura,
+umidade e luz), o nó soma o passo de tempo, limitado a
+\SI{15}{\minute}, aos 6 atributos, roda o modelo e põe a chance, de 0 a
+100\,\%, no byte 19 do pacote. Antes da primeira rega registrada, o byte
+vai como \texttt{0xFF}. O comando \texttt{03}, que o aplicativo escreve
+quando a pessoa registra uma rega, guarda o índice atual no histórico e
+zera a contagem. O índice e o histórico vão para a NVS a cada rega e a
+cada \SI{10}{\minute}, para que um reinício não apague o ciclo; o tempo
+com o nó desligado não entra na conta.
+
+\noindent\textbf{O mesmo número no PC e no chip.} Os 64 vetores de
+\caminho{firmware/include/vetores_teste.h} foram sorteados do conjunto,
+com a saída do Python. Compilado no PC com \texttt{g++}, o mesmo código C
+dá diferença máxima de $4{,}9 \times 10^{-7}$ na floresta embarcada e de
+$5{,}4 \times 10^{-7}$ na floresta \enquote{antes} (arredondamento de
+\texttt{float}), e o acumulador, alimentado com 24\,h iguais, dá o mesmo
+vetor e a mesma probabilidade (0,318) do Python (\CT{25}). No chip, o
+ambiente \texttt{benchmark} repete a conferência e mede latência, pilha e
+heap a \SI{80}{\mega\hertz} (\CT{26}): \pendente{colar a saída \texttt{\#}
+do benchmark e preencher a Tabela~\ref{tab:otimizacao}}.
+
+\noindent\textbf{O que o sistema faz com o resultado.} Na AP1, a decisão
+de atuação era um LED aceso por limiar fixo no \emph{firmware}; na AP2,
+ela passou ao aplicativo, por espécie, sem nada sobre a rega. Na
+\rotuloAP\ o modelo decide no nó, e o aplicativo transforma a decisão em
+ação: quando a chance passa do limiar de 0,32 (o que maximiza o F1 no
+conjunto inteiro), ele notifica
+\enquote{\emph{Manjericão provavelmente precisa de água}}, uma vez por
+ciclo, e mostra a chance na tela da planta. O ciclo se fecha quando a
+pessoa rega e registra: o aplicativo escreve \texttt{03}, o índice zera,
+a chance cai e o próximo aviso volta a ser possível (\CT{27}).
+
+\noindent\textbf{Fora da distribuição: a campanha real.} O teste mais
+duro é a campanha da AP2, com o clima medido pelo próprio nó
+(\caminho{ia/avaliar_campanha.py}). Supondo uma rega no início e nenhum
+histórico, o nó teria acumulado \SI{58.2}{\kilo\pascal\hour} em 24\,h e
+dado o primeiro alerta em 23,7\,h, com chance de 38\,\%
+(Figura~\ref{fig:campanha-modelo}). Com o mesmo clima, nenhum dos 18
+vasos simulados chegou a precisar de água: o que mais secou, de
+\SI{1.5}{\litre}, arenoso e ao sol, gastou 34\,\% do limite. Foi um
+alerta adiantado, e a causa é visível nos dados. O DHT11, exposto ao sol
+na janela, chegou a \SI{44.4}{\celsius}, acima de tudo o que o treino viu
+(máximo do ERA5: \SI{40.8}{\celsius}), e o VPD foi junto. Sem
+histórico de regas, vale a referência inicial. As duas causas têm
+correção: proteger o sensor do sol direto e registrar as primeiras regas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figuras/campanha-modelo.pdf}
+\caption{O modelo embarcado sobre as 24\,h da campanha da AP2: VPD medido pelo nó (acima) e chance de precisar de água (abaixo)}
+\label{fig:campanha-modelo}
+\fonte{Elaborada pela equipe, por \caminho{ia/avaliar_campanha.py}, sobre \caminho{dados/mensagens_limpo.csv}.}
+\end{figure}

@@ -91,7 +91,8 @@ class Gravador:
             return None
         print(f"{hora} seq={pacote['seq']} boot={pacote['id_reinicio']:04x} "
               f"T={pacote['temp_c']} UR={pacote['umid_pct']} lux={pacote['lux']} "
-              f"acum={pacote['lux_min_acum']} sem_sucesso={pacote['seg_sem_sucesso']}s", flush=True)
+              f"acum={pacote['lux_min_acum']} sem_sucesso={pacote['seg_sem_sucesso']}s "
+              f"agua={pacote['prob_pct'] if pacote['prob_pct'] is not None else '-'}%", flush=True)
         return pacote["seq"]
 
     async def procurar(self):

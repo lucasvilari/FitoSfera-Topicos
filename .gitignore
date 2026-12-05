@@ -21,3 +21,16 @@ docs/*.fls
 docs/*.fdb_latexmk
 docs/*.lol
 docs/*.synctex.gz
+teste_modelo
+docs-ap3/*.aux
+docs-ap3/*.log
+docs-ap3/*.out
+docs-ap3/*.toc
+docs-ap3/*.lof
+docs-ap3/*.lot
+docs-ap3/*.bbl
+docs-ap3/*.blg
+docs-ap3/*.fls
+docs-ap3/*.fdb_latexmk
+docs-ap3/*.lol
+docs-ap3/*.synctex.gz

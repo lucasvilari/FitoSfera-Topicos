@@ -1,0 +1,124 @@
+% =====================================================================
+%  Capítulo 8 — Resultados
+% =====================================================================
+\chapter{Resultados}
+\label{cap:resultados}
+\rubricaComunicacao
+
+\section{O modelo}
+
+A pergunta da \rotuloAP{} é se um modelo pequeno, rodando no ESP32,
+avisa a hora de regar melhor que uma regra fixa. Na validação por vaso
+(\CT{24}), sim: a floresta otimizada tem F1 de 0,563 na classe
+\enquote{precisa}, o dobro da regra fixa (0,273), com metade dos avisos
+desnecessários (1\,743 contra 3\,536) e 1\,644 regas certas a mais
+(Tabela~\ref{tab:metricas}). Na média das duas classes, a acurácia é de
+0,888 e o F1 macro, de 0,750; a classe \enquote{não precisa}, com 89\,\%
+das horas, fica em 0,936.
+
+O ganho não vem do clima sozinho. Sem o índice relativo, que compara o
+índice de secagem de agora com o das últimas três regas do mesmo vaso, o
+melhor modelo fica em 0,31. Com ele, a floresta empata com a regra
+personalizada que usa só esse atributo (0,586). A conclusão honesta é
+que o que funciona é a personalização (\DP{15}); a floresta acrescenta
+pouco sobre ela, mas acrescenta estabilidade (desvio de 0,086 contra
+0,100 entre vasos) e custa só \SI{2400}{\byte}.
+
+\begin{table}[H]
+\centering
+\caption{O modelo antes e depois da otimização}
+\label{tab:resultado-otimizacao}
+\footnotesize
+\begin{tabular}{@{}L{5.2cm}R{3.4cm}R{3.4cm}@{}}
+\toprule
+ & \textbf{Antes} & \textbf{Depois} \\
+\midrule
+Árvores, profundidade, atributos & 30, 10, 6 & 8, 5, 3 \\
+Nós & 27\,492 & 472 \\
+Tabelas na \emph{flash} & cerca de \SI{247.5}{\kilo\byte} & \SI{2400}{\byte} \\
+Tipos & \texttt{float} & \texttt{int16} e \texttt{uint8} \\
+F1 \enquote{precisa}, por vaso & 0,469 $\pm$ 0,123 & 0,563 $\pm$ 0,086 \\
+Diferença C contra Python (\CT{25}) & $5{,}4\times10^{-7}$ & $4{,}9\times10^{-7}$ \\
+Latência no chip (\CT{26}) & \pendente{benchmark} & \pendente{benchmark} \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe com \texttt{ia/treinar.py} e \texttt{ia/exportar.py}.}
+\end{table}
+
+A otimização não custou desempenho: o modelo podado e quantizado é
+melhor que o grande, porque o grande decorava os vasos de treino. A
+quantização não mudou nenhuma previsão em relação ao modelo podado em
+\texttt{float}.
+
+\section{O sistema em operação}
+
+O \emph{firmware} da \rotuloAP{} ocupa \SI{35860}{\byte} de RAM (10,9\,\%)
+e \SI{624061}{\byte} de \emph{flash} (47,6\,\%), \SI{7496}{\byte} a mais
+que o da AP2 compilado com a mesma versão das ferramentas: o modelo, o acumulador e a gravação na NVS. O pacote passou
+para \SI{20}{\byte}, o limite de uma notificação com o MTU padrão; a
+\SI{60}{\second}, são \SI{28.8}{\kilo\byte} por dia.
+
+A campanha de \SI{8}{\hour} (\CT{28}, Seção~\ref{sec:campanha-ap3}) ainda
+não foi feita. O que se tem do sistema em operação é a campanha da AP2
+passada pelo modelo (\CT{29}, Figura~\ref{fig:campanha-modelo}): o índice
+de secagem chegou a \SI{58.2}{\kilo\pascal\cdot\hour} em \SI{24}{\hour}, e o
+primeiro aviso saiu em \SI{23.7}{\hour}, com chance de 0,38. A simulação
+dos 18 vasos com o mesmo clima diz que nenhum precisaria de água ainda;
+o mais seco, de \SI{1.5}{\liter} com substrato arenoso ao sol, estava em
+34\,\% do limite. O aviso foi cedo. Duas causas são conhecidas: sem
+histórico de regas, a referência é fixa em \SI{60}{\kilo\pascal\cdot\hour},
+e o DHT11 aquecido ao sol (\SI{44.4}{\celsius}, acima dos
+\SI{40.8}{\celsius} do treino) infla o VPD.
+
+\section{Requisitos atendidos}
+
+\noindent\textbf{Placar:} 15 de 26 requisitos atendidos, 6 atendidos em
+parte, 5 não verificados e nenhum não atendido
+(Tabela~\ref{tab:rastreabilidade}). Dos 15, 8 vêm dos ensaios da AP2 e
+seguem valendo porque o código que eles testam não mudou; os outros 7
+foram verificados na \rotuloAP{} no PC ou por inspeção (validação,
+comparação C contra Python, testes do aplicativo, pinos e tamanho do
+pacote).
+
+Os 11 que faltam têm uma causa comum: a equipe não gravou o nó com o
+\emph{firmware} da \rotuloAP{} antes de fechar este relatório. Quatro dependem
+só disso (\RF{01} e \RF{05}, com o novo período e o novo CSV; \RF{15},
+o índice através de um reinício; \RNF{12}, a latência). Cinco estão em
+parte porque metade foi verificada no PC e metade espera o chip ou a
+campanha (\RF{07}, \RF{14}, \RNF{05}, \RNF{07} e \RNF{13}). Os dois
+restantes vêm da AP2: \RF{10}, porque o nó não guarda temperatura e
+umidade sem central (\DP{8}), e \RNF{01}, porque a equipe segue sem
+medidor USB.
+
+\section{Discussão}
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{O sistema responde à pergunta de projeto?} Em parte. Na
+    simulação, o modelo avisa melhor que a regra fixa e cabe com folga no
+    chip. Mas os rótulos vêm de um balanço hídrico simulado (\DP{13}), não
+    de vasos de verdade, e o único teste com dados reais (\CT{29}) mostra
+    um aviso cedo. Sem uma campanha com uma planta e regas anotadas, o
+    número de 0,563 é uma estimativa do que o modelo faz num mundo parecido
+    com a simulação.
+  \item \textbf{A escolha de rodar o modelo no chip se sustentou?} Sim
+    no espaço e, pelo tamanho, quase certamente no tempo: 8 árvores de
+    profundidade 5 são no máximo 40 comparações de inteiros. O ganho
+    (\DP{12}) é que a chance continua sendo calculada sem o celular por
+    perto, e o índice sobrevive a um reinício na NVS. O custo é que trocar
+    o modelo exige gravar o nó de novo.
+  \item \textbf{Os dados respondem ao que a equipe quer?} Para treinar,
+    sim: 460\,080 horas de 18 vasos em quase três anos de clima de Teresina.
+    Para validar, não: falta o vaso real. O conjunto da AP2 serve como teste
+    de distribuição, e é útil justamente por mostrar a diferença entre o
+    sensor ao sol e o clima de estação meteorológica.
+  \item \textbf{Decisão mais acertada e decisão que a equipe refaria.} A
+    mais acertada foi validar por vaso desde o começo (\DP{14}): a
+    validação por amostra deixava o modelo grande na frente, e era
+    ilusão. A equipe refaria o calendário: o \emph{firmware} deveria ter
+    ido ao chip antes do relatório, e não depois.
+  \item \textbf{O que acontece se o modelo errar?} O pior erro é o aviso
+    que não vem. O aplicativo segue mostrando as leituras e o histórico
+    de regas, e o usuário decide; o modelo só sugere. O aviso
+    desnecessário custa uma olhada no vaso. Os riscos e as mitigações
+    estão no plano de operação (Seção~\ref{sec:operacao}).
+\end{enumerate}

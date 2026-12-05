@@ -1,0 +1,671 @@
+[
+  {
+    "id": "abobrinha",
+    "nomeComum": "Abobrinha",
+    "nomeCientifico": "Cucurbita pepo",
+    "nomesAlternativos": ["Abobrinha-italiana", "Abóbora-de-moita"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 75, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "temperatura": {"minimo": 18, "maximo": 28, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luminosidade": {"minimo": 25000, "maximo": 80000, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 85, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 13, "maximo": 23, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "medio",
+    "cicloAteColheitaEmDias": {"minimo": 40, "maximo": 50},
+    "frutifera": true,
+    "tempoMedioAteColheitaEmDias": 45,
+    "estagiosDeDesenvolvimento": [
+      {"nome": "muda", "duracaoEmDias": 7},
+      {"nome": "crescimento", "duracaoEmDias": 20},
+      {"nome": "floração", "duracaoEmDias": 8},
+      {"nome": "frutificação", "duracaoEmDias": 10}
+    ]
+  },
+  {
+    "id": "alecrim",
+    "nomeComum": "Alecrim",
+    "nomeCientifico": "Salvia rosmarinus",
+    "nomesAlternativos": ["Rosmarinho", "Alecrim-de-jardim"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 30, "maximo": 60, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "temperatura": {"minimo": 15, "maximo": 28, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luminosidade": {"minimo": 20000, "maximo": 70000, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 30, "maximo": 70, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 23, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 5,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 90, "maximo": 120},
+    "frutifera": false
+  },
+  {
+    "id": "alface",
+    "nomeComum": "Alface",
+    "nomeCientifico": "Lactuca sativa",
+    "nomesAlternativos": ["Alface-crespa", "Alface-americana"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 60, "maximo": 80, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "temperatura": {"minimo": 15, "maximo": 24, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luminosidade": {"minimo": 15000, "maximo": 50000, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 60, "maximo": 90, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 19, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 1,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 45, "maximo": 70},
+    "frutifera": false
+  },
+  {
+    "id": "anturio",
+    "nomeComum": "Antúrio",
+    "nomeCientifico": "Anthurium andraeanum",
+    "nomesAlternativos": ["Flor-de-flamingo"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 60, "maximo": 80, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "temperatura": {"minimo": 20, "maximo": 30, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luminosidade": {"minimo": 3000, "maximo": 15000, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luzDiaria": {"minimo": 6, "maximo": 10, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz media"},
+      "umidadeDoArNoturna": {"minimo": 60, "maximo": 90, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 15, "maximo": 25, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 4,
+    "nivelDeDificuldade": "medio",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "babosa",
+    "nomeComum": "Babosa",
+    "nomeCientifico": "Aloe vera",
+    "nomesAlternativos": ["Aloe", "Erva-babosa"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 20, "maximo": 50, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "temperatura": {"minimo": 15, "maximo": 32, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luminosidade": {"minimo": 15000, "maximo": 50000, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 20, "maximo": 60, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 27, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 14,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "begonia",
+    "nomeComum": "Begônia",
+    "nomeCientifico": "Begonia × semperflorens",
+    "nomesAlternativos": ["Begônia-cerosa"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 70, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "temperatura": {"minimo": 18, "maximo": 26, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luminosidade": {"minimo": 5000, "maximo": 20000, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luzDiaria": {"minimo": 6, "maximo": 10, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz media"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 80, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 13, "maximo": 21, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 3,
+    "nivelDeDificuldade": "medio",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "boldo",
+    "nomeComum": "Boldo",
+    "nomeCientifico": "Plectranthus barbatus",
+    "nomesAlternativos": ["Falso-boldo", "Boldo-brasileiro"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 40, "maximo": 70, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "temperatura": {"minimo": 18, "maximo": 30, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luminosidade": {"minimo": 15000, "maximo": 60000, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 40, "maximo": 80, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 13, "maximo": 25, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 3,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 90, "maximo": 120},
+    "frutifera": false
+  },
+  {
+    "id": "cacto",
+    "nomeComum": "Cacto",
+    "nomeCientifico": "Cactaceae",
+    "nomesAlternativos": ["Cáctus", "Mandacaru"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 20, "maximo": 50, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "temperatura": {"minimo": 15, "maximo": 35, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luminosidade": {"minimo": 20000, "maximo": 80000, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 20, "maximo": 60, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 30, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 14,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "camomila",
+    "nomeComum": "Camomila",
+    "nomeCientifico": "Matricaria chamomilla",
+    "nomesAlternativos": ["Maçanilha"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 40, "maximo": 70, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "temperatura": {"minimo": 15, "maximo": 25, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luminosidade": {"minimo": 20000, "maximo": 70000, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 40, "maximo": 80, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 20, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 3,
+    "nivelDeDificuldade": "medio",
+    "cicloAteColheitaEmDias": {"minimo": 60, "maximo": 90},
+    "frutifera": false
+  },
+  {
+    "id": "capim-limao",
+    "nomeComum": "Capim-limão",
+    "nomeCientifico": "Cymbopogon citratus",
+    "nomesAlternativos": ["Capim-santo", "Capim-cidreira"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 80, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "temperatura": {"minimo": 20, "maximo": 35, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luminosidade": {"minimo": 20000, "maximo": 80000, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 90, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 15, "maximo": 30, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 3,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 120, "maximo": 150},
+    "frutifera": false
+  },
+  {
+    "id": "cebolinha",
+    "nomeComum": "Cebolinha",
+    "nomeCientifico": "Allium fistulosum",
+    "nomesAlternativos": ["Cebolinha-verde", "Cebolinha-de-cheiro"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 80, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "temperatura": {"minimo": 15, "maximo": 25, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luminosidade": {"minimo": 15000, "maximo": 50000, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 90, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 20, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 60, "maximo": 90},
+    "frutifera": false
+  },
+  {
+    "id": "cenoura",
+    "nomeComum": "Cenoura",
+    "nomeCientifico": "Daucus carota",
+    "nomesAlternativos": [],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 80, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "temperatura": {"minimo": 16, "maximo": 22, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luminosidade": {"minimo": 20000, "maximo": 60000, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 90, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 11, "maximo": 17, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "medio",
+    "cicloAteColheitaEmDias": {"minimo": 85, "maximo": 110},
+    "frutifera": false
+  },
+  {
+    "id": "coentro",
+    "nomeComum": "Coentro",
+    "nomeCientifico": "Coriandrum sativum",
+    "nomesAlternativos": ["Coriandro"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 80, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "temperatura": {"minimo": 18, "maximo": 25, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luminosidade": {"minimo": 15000, "maximo": 50000, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 90, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 13, "maximo": 20, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 40, "maximo": 60},
+    "frutifera": false
+  },
+  {
+    "id": "costela-de-adao",
+    "nomeComum": "Costela-de-adão",
+    "nomeCientifico": "Monstera deliciosa",
+    "nomesAlternativos": ["Monstera"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 75, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "temperatura": {"minimo": 18, "maximo": 30, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luminosidade": {"minimo": 2000, "maximo": 15000, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luzDiaria": {"minimo": 6, "maximo": 10, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz media"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 85, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 13, "maximo": 25, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 7,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "couve",
+    "nomeComum": "Couve",
+    "nomeCientifico": "Brassica oleracea var. acephala",
+    "nomesAlternativos": ["Couve-manteiga"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 80, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "temperatura": {"minimo": 16, "maximo": 24, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luminosidade": {"minimo": 15000, "maximo": 50000, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 90, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 11, "maximo": 19, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 60, "maximo": 90},
+    "frutifera": false
+  },
+  {
+    "id": "espada-de-sao-jorge",
+    "nomeComum": "Espada-de-são-jorge",
+    "nomeCientifico": "Dracaena trifasciata",
+    "nomesAlternativos": ["Sansevieria", "Língua-de-sogra"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 30, "maximo": 60, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "temperatura": {"minimo": 18, "maximo": 32, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luminosidade": {"minimo": 500, "maximo": 15000, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luzDiaria": {"minimo": 3, "maximo": 6, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz baixa"},
+      "umidadeDoArNoturna": {"minimo": 30, "maximo": 70, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 13, "maximo": 27, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 14,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "geranio",
+    "nomeComum": "Gerânio",
+    "nomeCientifico": "Pelargonium × hortorum",
+    "nomesAlternativos": ["Malva-de-jardim"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 40, "maximo": 60, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "temperatura": {"minimo": 15, "maximo": 26, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luminosidade": {"minimo": 15000, "maximo": 50000, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 40, "maximo": 70, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 21, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 4,
+    "nivelDeDificuldade": "medio",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "hortela",
+    "nomeComum": "Hortelã",
+    "nomeCientifico": "Mentha spicata",
+    "nomesAlternativos": ["Menta", "Hortelã-verde"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 80, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "temperatura": {"minimo": 15, "maximo": 25, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luminosidade": {"minimo": 10000, "maximo": 40000, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 90, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 20, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 60, "maximo": 90},
+    "frutifera": false
+  },
+  {
+    "id": "jiboia",
+    "nomeComum": "Jiboia",
+    "nomeCientifico": "Epipremnum aureum",
+    "nomesAlternativos": ["Pothos", "Hera-do-diabo"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 40, "maximo": 70, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "temperatura": {"minimo": 18, "maximo": 30, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luminosidade": {"minimo": 1000, "maximo": 10000, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luzDiaria": {"minimo": 3, "maximo": 6, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz baixa"},
+      "umidadeDoArNoturna": {"minimo": 40, "maximo": 80, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 13, "maximo": 25, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 7,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "lavanda",
+    "nomeComum": "Lavanda",
+    "nomeCientifico": "Lavandula angustifolia",
+    "nomesAlternativos": ["Alfazema"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 30, "maximo": 55, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "temperatura": {"minimo": 15, "maximo": 28, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luminosidade": {"minimo": 25000, "maximo": 80000, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 30, "maximo": 65, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 23, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 5,
+    "nivelDeDificuldade": "dificil",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "limoeiro",
+    "nomeComum": "Limoeiro",
+    "nomeCientifico": "Citrus × limon",
+    "nomesAlternativos": ["Limão", "Limão-siciliano"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 70, "fonte": "Embrapa Mandioca e Fruticultura, cultivo de citros"},
+      "temperatura": {"minimo": 20, "maximo": 30, "fonte": "Embrapa Mandioca e Fruticultura, cultivo de citros"},
+      "luminosidade": {"minimo": 25000, "maximo": 80000, "fonte": "Embrapa Mandioca e Fruticultura, cultivo de citros"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 80, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 15, "maximo": 25, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 3,
+    "nivelDeDificuldade": "dificil",
+    "cicloAteColheitaEmDias": {"minimo": 545, "maximo": 1365},
+    "frutifera": true,
+    "tempoMedioAteColheitaEmDias": 955,
+    "estagiosDeDesenvolvimento": [
+      {"nome": "muda", "duracaoEmDias": 30},
+      {"nome": "crescimento", "duracaoEmDias": 670},
+      {"nome": "floração", "duracaoEmDias": 30},
+      {"nome": "frutificação", "duracaoEmDias": 225}
+    ]
+  },
+  {
+    "id": "manjericao",
+    "nomeComum": "Manjericão",
+    "nomeCientifico": "Ocimum basilicum",
+    "nomesAlternativos": ["Alfavaca", "Basilicão"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 70, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "temperatura": {"minimo": 20, "maximo": 30, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luminosidade": {"minimo": 20000, "maximo": 70000, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 80, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 15, "maximo": 25, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 60, "maximo": 90},
+    "frutifera": false
+  },
+  {
+    "id": "morango",
+    "nomeComum": "Morango",
+    "nomeCientifico": "Fragaria × ananassa",
+    "nomesAlternativos": ["Morangueiro"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 60, "maximo": 75, "fonte": "Embrapa Clima Temperado, sistema de produção de morango"},
+      "temperatura": {"minimo": 15, "maximo": 25, "fonte": "Embrapa Clima Temperado, sistema de produção de morango"},
+      "luminosidade": {"minimo": 25000, "maximo": 70000, "fonte": "Embrapa Clima Temperado, sistema de produção de morango"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 60, "maximo": 85, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 20, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "dificil",
+    "cicloAteColheitaEmDias": {"minimo": 60, "maximo": 90},
+    "frutifera": true,
+    "tempoMedioAteColheitaEmDias": 60,
+    "estagiosDeDesenvolvimento": [
+      {"nome": "muda", "duracaoEmDias": 7},
+      {"nome": "crescimento", "duracaoEmDias": 15},
+      {"nome": "floração", "duracaoEmDias": 8},
+      {"nome": "frutificação", "duracaoEmDias": 30}
+    ]
+  },
+  {
+    "id": "oregano",
+    "nomeComum": "Orégano",
+    "nomeCientifico": "Origanum vulgare",
+    "nomesAlternativos": ["Manjerona-silvestre"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 30, "maximo": 60, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "temperatura": {"minimo": 15, "maximo": 28, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luminosidade": {"minimo": 20000, "maximo": 70000, "fonte": "Embrapa, cultivo de plantas medicinais e aromáticas"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 30, "maximo": 70, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 23, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 4,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 80, "maximo": 100},
+    "frutifera": false
+  },
+  {
+    "id": "orquidea",
+    "nomeComum": "Orquídea",
+    "nomeCientifico": "Phalaenopsis",
+    "nomesAlternativos": ["Orquídea-borboleta"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 80, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "temperatura": {"minimo": 18, "maximo": 29, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luminosidade": {"minimo": 5000, "maximo": 15000, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luzDiaria": {"minimo": 6, "maximo": 10, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz media"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 90, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 13, "maximo": 24, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 7,
+    "nivelDeDificuldade": "dificil",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "pimenta",
+    "nomeComum": "Pimenta",
+    "nomeCientifico": "Capsicum frutescens",
+    "nomesAlternativos": ["Pimenta-malagueta", "Pimenteira"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 70, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "temperatura": {"minimo": 21, "maximo": 30, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luminosidade": {"minimo": 25000, "maximo": 80000, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 80, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 16, "maximo": 25, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "medio",
+    "cicloAteColheitaEmDias": {"minimo": 100, "maximo": 140},
+    "frutifera": true,
+    "tempoMedioAteColheitaEmDias": 140,
+    "estagiosDeDesenvolvimento": [
+      {"nome": "muda", "duracaoEmDias": 7},
+      {"nome": "crescimento", "duracaoEmDias": 80},
+      {"nome": "floração", "duracaoEmDias": 8},
+      {"nome": "frutificação", "duracaoEmDias": 45}
+    ]
+  },
+  {
+    "id": "pimentao",
+    "nomeComum": "Pimentão",
+    "nomeCientifico": "Capsicum annuum",
+    "nomesAlternativos": [],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 70, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "temperatura": {"minimo": 20, "maximo": 30, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luminosidade": {"minimo": 25000, "maximo": 80000, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 80, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 15, "maximo": 25, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "dificil",
+    "cicloAteColheitaEmDias": {"minimo": 70, "maximo": 85},
+    "frutifera": true,
+    "tempoMedioAteColheitaEmDias": 80,
+    "estagiosDeDesenvolvimento": [
+      {"nome": "muda", "duracaoEmDias": 7},
+      {"nome": "crescimento", "duracaoEmDias": 35},
+      {"nome": "floração", "duracaoEmDias": 8},
+      {"nome": "frutificação", "duracaoEmDias": 30}
+    ]
+  },
+  {
+    "id": "rucula",
+    "nomeComum": "Rúcula",
+    "nomeCientifico": "Eruca vesicaria",
+    "nomesAlternativos": ["Pinchão"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 80, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "temperatura": {"minimo": 15, "maximo": 24, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luminosidade": {"minimo": 15000, "maximo": 50000, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 90, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 19, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 1,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 30, "maximo": 45},
+    "frutifera": false
+  },
+  {
+    "id": "salsinha",
+    "nomeComum": "Salsinha",
+    "nomeCientifico": "Petroselinum crispum",
+    "nomesAlternativos": ["Salsa"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 80, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "temperatura": {"minimo": 15, "maximo": 24, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luminosidade": {"minimo": 15000, "maximo": 50000, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 90, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 19, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": {"minimo": 60, "maximo": 90},
+    "frutifera": false
+  },
+  {
+    "id": "samambaia",
+    "nomeComum": "Samambaia",
+    "nomeCientifico": "Nephrolepis exaltata",
+    "nomesAlternativos": ["Feto"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 60, "maximo": 90, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "temperatura": {"minimo": 18, "maximo": 26, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luminosidade": {"minimo": 2000, "maximo": 10000, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luzDiaria": {"minimo": 3, "maximo": 6, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz baixa"},
+      "umidadeDoArNoturna": {"minimo": 60, "maximo": 95, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 13, "maximo": 21, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 2,
+    "nivelDeDificuldade": "medio",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "suculenta",
+    "nomeComum": "Suculenta",
+    "nomeCientifico": "Echeveria elegans",
+    "nomesAlternativos": ["Rosa-de-pedra", "Echevéria"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 20, "maximo": 50, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "temperatura": {"minimo": 15, "maximo": 32, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luminosidade": {"minimo": 20000, "maximo": 80000, "fonte": "Royal Horticultural Society (RHS), guia de cultivo"},
+      "luzDiaria": {"minimo": 12, "maximo": 16, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz alta"},
+      "umidadeDoArNoturna": {"minimo": 20, "maximo": 60, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 10, "maximo": 27, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 10,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  },
+  {
+    "id": "tomate",
+    "nomeComum": "Tomate",
+    "nomeCientifico": "Solanum lycopersicum",
+    "nomesAlternativos": ["Tomateiro", "Tomate-cereja"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 50, "maximo": 70, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "temperatura": {"minimo": 20, "maximo": 28, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luminosidade": {"minimo": 25000, "maximo": 80000, "fonte": "Embrapa Hortaliças, sistemas de produção"},
+      "luzDiaria": {"minimo": 18, "maximo": 30, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz muito alta"},
+      "umidadeDoArNoturna": {"minimo": 50, "maximo": 80, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 15, "maximo": 23, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 1,
+    "nivelDeDificuldade": "dificil",
+    "cicloAteColheitaEmDias": {"minimo": 65, "maximo": 90},
+    "frutifera": true,
+    "tempoMedioAteColheitaEmDias": 75,
+    "estagiosDeDesenvolvimento": [
+      {"nome": "muda", "duracaoEmDias": 7},
+      {"nome": "crescimento", "duracaoEmDias": 20},
+      {"nome": "floração", "duracaoEmDias": 6},
+      {"nome": "frutificação", "duracaoEmDias": 42}
+    ]
+  },
+  {
+    "id": "zamioculca",
+    "nomeComum": "Zamioculca",
+    "nomeCientifico": "Zamioculcas zamiifolia",
+    "nomesAlternativos": ["Planta-zz"],
+    "foto": null,
+    "faixasIdeais": {
+      "umidadeDoAr": {"minimo": 30, "maximo": 60, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "temperatura": {"minimo": 18, "maximo": 30, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luminosidade": {"minimo": 500, "maximo": 10000, "fonte": "University of Florida IFAS Extension, plantas ornamentais de interior"},
+      "luzDiaria": {"minimo": 3, "maximo": 6, "fonte": "Iowa State University Extension, Important Considerations for Providing Supplemental Light to Indoor Plants (tabela DLI Needs of Indoor Plants), luz baixa"},
+      "umidadeDoArNoturna": {"minimo": 30, "maximo": 70, "fonte": "Estimativa: mínimo do dia e máximo 10 pontos acima (até 95%), pela alta natural da umidade relativa à noite"},
+      "temperaturaNoturna": {"minimo": 13, "maximo": 25, "fonte": "Estimativa: faixa do dia 5 °C abaixo, pela regra de noites mais frias das extensões universitárias (Iowa State, Maryland, Illinois)"}
+    },
+    "intervaloDeRegaEmDias": 14,
+    "nivelDeDificuldade": "facil",
+    "cicloAteColheitaEmDias": null,
+    "frutifera": false
+  }
+]

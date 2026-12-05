@@ -1,0 +1,262 @@
+% =====================================================================
+%  Capítulo 2 — Requisitos e critérios de aceitação
+% =====================================================================
+\chapter{Requisitos e critérios de aceitação}
+\label{cap:requisitos}
+\rubricaRobustez
+
+Os requisitos abaixo descrevem o que o sistema da \rotuloAP\ faz, conforme
+\caminho{firmware/}, \caminho{ia/} e \caminho{aplicativo/} no \emph{commit}
+\texttt{\commitEntrega}. Os requisitos da AP2 continuam valendo, com o
+período em \SI{60}{\second} e o pacote em \SI{20}{\byte}
+(Tabela~\ref{tab:req-mudancas}); os do modelo e do aplicativo são novos,
+de \RF{13} a \RF{17} e de \RNF{10} a \RNF{13}. Os números foram mantidos,
+para que a rastreabilidade com os relatórios anteriores não se perca. Cada requisito
+tem um caso de teste no Capítulo~\ref{cap:testes}, e os procedimentos
+completos estão no Apêndice~\ref{ap:testes}.
+
+\section{Requisitos funcionais}
+
+\begin{table}[H]
+\centering
+\caption{Requisitos funcionais de sensoriamento e comunicação}
+\label{tab:rf}
+\footnotesize
+\begin{tabular}{@{}L{1.4cm}L{6.0cm}L{6.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{O sistema deve\ldots} & \textbf{Critério de aceitação} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Sensoriamento}} \\
+RF-01 & ler temperatura, umidade do ar e luz a cada \SI{60}{\second}
+      & na campanha, mediana dos intervalos entre leituras do ciclo em
+        \SI{60}{\second} $\pm$ 10\,\%, calculada pelo
+        \texttt{qualidade.py} \\
+RF-02 & medir a luz em lux, sem saturar sob sol direto
+      & sob sol direto, leitura válida acima de \SI{54612}{lux}
+        (o teto do BH1750 na sensibilidade de fábrica) \\
+RF-05 & enviar cada leitura também pela porta serial, numa linha CSV com
+        9 campos (7 da AP2, mais índice de secagem e chance)
+      & 10 de 10 linhas de dados lidas por um leitor de CSV, com 9 campos \\
+RF-06 & tentar de novo, a cada \SI{5}{\second} e até 3 vezes, quando um
+        sensor falha; na última, enviar o que houver, com os campos
+        ausentes marcados
+      & com o fio de dados do DHT11 solto: 3 linhas \texttt{\# nova
+        tentativa} e um pacote com temperatura \texttt{0x8000} e umidade
+        \texttt{0xFFFF}; o nó não trava e volta a ler quando o fio volta \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Comunicação (AP2)}} \\
+RF-07 & notificar ao central inscrito, a cada leitura, um pacote de
+        \SI{20}{\byte} no contrato da Seção~\ref{sec:contrato-dados}
+      & na campanha, nenhuma linha fora do contrato no
+        \texttt{qualidade.py}; os pacotes de exemplo do README
+        decodificados sem erro pelo aplicativo e pelo gravador \\
+RF-08 & medir e enviar na hora quando o central assina a notificação ou
+        escreve \texttt{0x01} no comando
+      & 10 de 10 pedidos respondidos com um pacote de sequência nova em
+        até \SI{2}{\second} (sem falha de sensor) \\
+RF-09 & zerar o contador de segundos sem sucesso só quando chega a
+        confirmação \texttt{[0x02,} \texttt{seq]} do pacote em espera
+      & com confirmação, o pacote seguinte traz o contador perto do
+        período; sem confirmação, o contador continua crescendo \\
+RF-10 & gravar cada pacote no disco antes de confirmá-lo, e reconectar
+        sozinho depois de uma queda
+      & depois de o nó voltar a anunciar, o gravador reconecta em até
+        \SI{90}{\second}, sem intervenção; todo pacote confirmado está no
+        CSV \\
+RF-11 & deixar cada reinício do nó identificável no conjunto de dados
+      & depois de apertar EN: id do reinício novo, sequência de volta a 1
+        e acumulado de luz de volta a 0; o \texttt{qualidade.py} conta 1
+        reinício, 0 repetidas e 0 perdas falsas \\
+RF-12 & acumular a luz no nó, de modo que um período sem comunicação não
+        perca a luz recebida
+      & depois de uma desconexão de pelo menos \SI{30}{\minute}, a
+        diferença entre dois acumulados cobre o período inteiro, sem
+        contar em dobro \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Requisitos funcionais novos na \rotuloAP: modelo e aplicativo}
+\label{tab:rf-ap3}
+\footnotesize
+\begin{tabular}{@{}L{1.4cm}L{6.0cm}L{6.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{O sistema deve\ldots} & \textbf{Critério de aceitação} \\
+\midrule
+RF-13 & acumular no nó, desde a última rega registrada, os 6 atributos da
+        Tabela~\ref{tab:atributos}, com a mesma conta do treino
+      & com a mesma entrada, o acumulador em C e o \texttt{atributos.py}
+        dão o mesmo vetor e a mesma probabilidade \\
+RF-14 & rodar o modelo a cada leitura completa e enviar a chance, de 0 a
+        100\,\%, no byte 19; \texttt{0xFF} antes da primeira rega
+      & pacotes de \SI{20}{\byte} com o byte 19 coerente com a serial;
+        \texttt{0xFF} logo depois de gravar o nó \\
+RF-15 & zerar o índice com o comando \texttt{03}, guardar o índice no
+        histórico de regas e manter o estado através de um reinício
+      & depois de \texttt{03}, a serial mostra \texttt{\# rega
+        registrada} e a chance cai; depois de apertar EN, \texttt{\#
+        indice restaurado} com as mesmas horas \\
+RF-16 & no aplicativo, mostrar a chance na tela da planta e notificar uma
+        vez por ciclo quando ela passa do limiar
+      & testes automáticos: aviso acima de 0,32, nenhum aviso repetido no
+        mesmo ciclo, novo aviso depois de a chance cair \\
+RF-17 & no aplicativo, escrever \texttt{03} ao registrar uma rega de agora,
+        e reenviar na próxima conexão se o nó estiver fora
+      & testes automáticos: rega de agora e de hoje avisam, rega de outro dia
+        não; sem conexão, o aviso vai ao reconectar; falha do sensor não
+        desfaz a rega \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe.}
+\end{table}
+
+\section{Requisitos não funcionais}
+
+\begin{table}[H]
+\centering
+\caption{Requisitos não funcionais}
+\label{tab:rnf}
+\footnotesize
+\begin{tabular}{@{}L{1.4cm}L{4.8cm}L{3.4cm}L{4.4cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Atributo} & \textbf{Valor alvo} & \textbf{Como se verifica} \\
+\midrule
+RNF-01 & Corrente média na entrada USB, com o BLE ligado
+       & $\leq$ \SI{100}{\milli\ampere} (20\,\% da USB 2.0)
+       & medidor USB em série, \CT{07}; Apêndice~\ref{ap:energia} \\
+RNF-04 & Uso de pinos com restrição (inicialização, \emph{flash}, UART0)
+       & nenhum & inspeção contra a folha de dados, \CT{10} \\
+RNF-05 & Operação contínua sem travar, com poucas leituras inválidas
+       & $\geq$ \SI{24}{\hour} na AP2; $\geq$ \SI{8}{\hour} com o modelo
+         e o aplicativo na \rotuloAP; campos ausentes $\leq$ 5\,\%
+       & campanhas, \CT{22} e \CT{28} \\
+RNF-06 & Alcance do enlace dentro de casa, com paredes no caminho
+       & $\geq$ \SI{10}{\metre}
+       & afastar o nó do central até a comunicação falhar, \CT{21} \\
+RNF-07 & Completude do conjunto de dados
+       & $\geq$ 90\,\% das janelas do período
+       & \texttt{qualidade.py} sobre o arquivo final, \CT{22} \\
+RNF-08 & Tempo até o gravador perceber que o nó caiu
+       & $\leq$ \SI{10}{\second} sem energia; $\leq$ \SI{630}{\second}
+         com o nó travado e o enlace de pé
+       & \texttt{eventos.csv}, \CT{18} \\
+RNF-09 & Tamanho do pacote
+       & $\leq$ \SI{20}{\byte}, o que cabe numa notificação com o MTU
+         padrão de \SI{23}{\byte}
+       & inspeção do código e do nRF Connect, \CT{23} \\
+\midrule
+RNF-10 & Desempenho num vaso que o modelo não viu
+       & F1 da classe \enquote{precisa} $\geq$ 0,50 e acima da regra fixa
+       & GroupKFold por vaso, \CT{24} \\
+RNF-11 & Espaço do modelo no chip
+       & tabelas $\leq$ \SI{16}{\kilo\byte} de \emph{flash}; nenhuma
+         alocação dinâmica
+       & \texttt{exportar.py} e inspeção do código, \CT{25} \\
+RNF-12 & Latência de uma inferência a \SI{80}{\mega\hertz}
+       & $\leq$ \SI{1}{\milli\second}
+       & ambiente \texttt{benchmark}, \CT{26} \\
+RNF-13 & Concordância entre o chip e o Python
+       & diferença $\leq 10^{-3}$ na probabilidade
+       & vetores de teste no PC e no chip, \CT{25} e \CT{26} \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Requisitos da AP2 que mudaram na \rotuloAP}
+\label{tab:req-mudancas}
+\footnotesize
+\begin{tabular}{@{}L{1.4cm}L{4.6cm}L{8.0cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Na AP2} & \textbf{Na \rotuloAP, e por quê} \\
+\midrule
+RF-01  & a cada \SI{300}{\second} & a cada \SI{60}{\second}: as integrais de luz e VPD ficam mais fiéis (\DP{9}) \\
+RF-05  & CSV com 7 campos & 9 campos: entram o índice de secagem e a chance \\
+RF-07  & pacote de \SI{19}{\byte} & \SI{20}{\byte}, com a chance no fim (\DP{7}); o de 19 continua aceito \\
+RF-09  & contador perto de \SI{300}{\second} & perto do período, agora \SI{60}{\second} \\
+RNF-05 & $\geq$ \SI{24}{\hour} & a campanha da \rotuloAP\ tem \SI{8}{\hour}, com o modelo e o aplicativo; as 24\,h da AP2 continuam valendo para o enlace \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe.}
+\end{table}
+
+\section{Restrições}
+
+\begin{itemize}
+  \item \textbf{Componentes disponíveis:} ESP32 DevKit V1, DHT11 e
+    BH1750 (módulo GY-302). A precisão do DHT11 (\SI{1}{\celsius} de
+    resolução, $\pm$\SI{2}{\celsius} de incerteza) continua sendo uma
+    restrição aceita, e não uma escolha (\DP{1}).
+  \item \textbf{Tensão de \SI{3.3}{\volt}:} os dois módulos ficam no
+    \SI{3.3}{\volt} da placa, e não no VIN.
+  \item \textbf{Um central por vez:} o NimBLE para de anunciar quando um
+    central conecta. Durante a campanha, o nRF Connect precisa ficar
+    fechado, ou o gravador não consegue conectar.
+  \item \textbf{Sem medida do substrato:} o protótipo mede o ar. O rótulo
+    \enquote{precisa de água} vem de um simulador (\DP{13}).
+  \item \textbf{O modelo depende das regas registradas:} sem o registro, o
+    nó não sabe quando o ciclo começou (\DP{15}).
+  \item \textbf{O central precisa ficar ligado e perto:} sem central não
+    há registro de temperatura e umidade (\DP{8}). Na campanha isso
+    significa um computador ligado, sem suspender, a no máximo cerca de
+    20 a \SI{25}{\metre} do nó dentro de casa (\CT{21}).
+  \item \textbf{Prazo:} entre o fim da AP2 e a entrega de 7/12 coube uma
+    campanha de \SI{8}{\hour} com o modelo, e não vários ciclos de rega
+    reais.
+\end{itemize}
+
+\section{Rastreabilidade}
+\label{sec:rastreabilidade}
+
+\begin{table}[H]
+\centering
+\caption{Rastreabilidade entre requisitos, implementação e testes}
+\label{tab:rastreabilidade}
+\footnotesize
+\begin{tabular}{@{}L{1.8cm}L{5.6cm}L{2.6cm}L{3.6cm}@{}}
+\toprule
+\textbf{Requisito} & \textbf{Onde foi atendido} & \textbf{Caso de teste} & \textbf{Situação} \\
+\midrule
+RF-01  & Seção~\ref{sec:firmware}; \DP{4}, \DP{9}             & \CT{01}, \CT{28} & \naoverificado{} (\SI{60}{\second}) \\
+RF-02  & Seção~\ref{sec:sinal}; \DP{2}                        & \CT{02} & \aprovado{} (AP2) \\
+RF-05  & Seção~\ref{sec:firmware}                             & \CT{05} & \naoverificado{} (9 campos) \\
+RF-06  & Seção~\ref{sec:falha}                                & \CT{06} & \aprovado{} (AP2) \\
+RF-07  & Seção~\ref{sec:contrato-dados}; \DP{7}               & \CT{12}, \CT{27}, \CT{30} & \parcial \\
+RF-08  & Seção~\ref{sec:fw-comunicacao}                       & \CT{13} & \aprovado{} (AP2) \\
+RF-09  & Seção~\ref{sec:fw-comunicacao}; \DP{6}               & \CT{14} & \aprovado{} (AP2) \\
+RF-10  & Seção~\ref{sec:gravador}                             & \CT{15}, \CT{16} & \parcial{} (AP2) \\
+RF-11  & Seção~\ref{sec:fw-comunicacao}                       & \CT{17} & \aprovado{} (AP2) \\
+RF-12  & Seção~\ref{sec:fw-comunicacao}; \DP{8}               & \CT{20} & \aprovado{} (AP2) \\
+RF-13  & Seções~\ref{sec:pipeline} e \ref{sec:inferencia}     & \CT{25} & \aprovado \\
+RF-14  & Seção~\ref{sec:inferencia}; \DP{12}                  & \CT{25}, \CT{28} & \parcial \\
+RF-15  & Seção~\ref{sec:inferencia}; \DP{15}                  & \CT{28} & \naoverificado \\
+RF-16  & Seção~\ref{sec:app}                                  & \CT{27} & \aprovado \\
+RF-17  & Seção~\ref{sec:app}                                  & \CT{27} & \aprovado \\
+RNF-01 & Apêndice~\ref{ap:energia}                            & \CT{07} & \naoverificado \\
+RNF-04 & Apêndice~\ref{ap:barramento}; \DP{5}                 & \CT{10} & \aprovado \\
+RNF-05 & Seções~\ref{sec:falha} e \ref{sec:campanha-ap3}      & \CT{22}, \CT{28} & \parcial \\
+RNF-06 & Seção~\ref{sec:tecnologia}; \DP{11}                  & \CT{21} & \aprovado{} (AP2) \\
+RNF-07 & Seção~\ref{sec:qualidade}                            & \CT{22}, \CT{28} & \parcial \\
+RNF-08 & Seção~\ref{sec:topicos}                              & \CT{18} & \aprovado{} (AP2) \\
+RNF-09 & Seção~\ref{sec:contrato-dados}; \DP{7}               & \CT{23} & \aprovado \\
+RNF-10 & Seção~\ref{sec:treino}; \DP{14}                      & \CT{24} & \aprovado \\
+RNF-11 & Seção~\ref{sec:otimizacao}                           & \CT{25} & \aprovado \\
+RNF-12 & Seção~\ref{sec:otimizacao}                           & \CT{26} & \naoverificado \\
+RNF-13 & Seção~\ref{sec:inferencia}                           & \CT{25}, \CT{26} & \parcial \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe.}
+\end{table}
+
+Os vereditos marcados \enquote{(AP2)} vêm dos ensaios da AP2, com o
+\emph{firmware} de \SI{300}{\second} e \SI{19}{\byte}; o código desses
+caminhos não mudou na \rotuloAP. Os demais vêm do treino, dos testes no PC,
+dos testes automáticos do aplicativo e do gravador e, no chip, do
+\emph{benchmark} e da campanha de \SI{8}{\hour}
+(Seção~\ref{sec:testes-casos}). Os \enquote{não verificado} dependem dessas
+duas medições no hardware.

@@ -37,6 +37,16 @@ class TestePacotesDoReadme(unittest.TestCase):
     def test_tamanho_errado(self):
         self.assertIsNone(decodificar(b""))
         self.assertIsNone(decodificar(bytes(18)))
+        self.assertIsNone(decodificar(bytes(21)))
+
+    def test_pacote_de_20_bytes_com_a_chance_de_rega(self):
+        base = bytes.fromhex("07 B2 A1 F0 49 02 00 26 07 00 00 D2 09 A8 16 20 4E 00 00")
+        p = decodificar(base + bytes([42]))
+        self.assertEqual(p["seq"], 7)
+        self.assertEqual(p["lux"], 20000)
+        self.assertEqual(p["prob_pct"], 42)
+        self.assertIsNone(decodificar(base + bytes([0xFF]))["prob_pct"])
+        self.assertIsNone(decodificar(base)["prob_pct"])
 
     def test_confirmacao(self):
         self.assertEqual(comando_confirmar(7), b"\x02\x07")

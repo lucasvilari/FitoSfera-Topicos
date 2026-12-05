@@ -1,0 +1,101 @@
+{
+  "leituras": 288,
+  "duracao_h": 24.079999999999934,
+  "limiar": 0.31999999999999995,
+  "primeiro_alerta_h": 23.663055555555495,
+  "prob_final": 0.3838235294117647,
+  "indice_secagem_final_kpah": 58.15549850463867,
+  "temp_max_c": 44.400001525878906,
+  "vasos": [
+    {
+      "vaso": "1.5L-arenoso-sol",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.344
+    },
+    {
+      "vaso": "1.5L-arenoso-meia-sombra",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.2
+    },
+    {
+      "vaso": "1.5L-comum-sol",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.206
+    },
+    {
+      "vaso": "1.5L-comum-meia-sombra",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.12
+    },
+    {
+      "vaso": "1.5L-retentor-sol",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.137
+    },
+    {
+      "vaso": "1.5L-retentor-meia-sombra",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.08
+    },
+    {
+      "vaso": "3L-arenoso-sol",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.273
+    },
+    {
+      "vaso": "3L-arenoso-meia-sombra",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.159
+    },
+    {
+      "vaso": "3L-comum-sol",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.164
+    },
+    {
+      "vaso": "3L-comum-meia-sombra",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.095
+    },
+    {
+      "vaso": "3L-retentor-sol",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.109
+    },
+    {
+      "vaso": "3L-retentor-meia-sombra",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.064
+    },
+    {
+      "vaso": "6L-arenoso-sol",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.216
+    },
+    {
+      "vaso": "6L-arenoso-meia-sombra",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.126
+    },
+    {
+      "vaso": "6L-comum-sol",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.13
+    },
+    {
+      "vaso": "6L-comum-meia-sombra",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.076
+    },
+    {
+      "vaso": "6L-retentor-sol",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.087
+    },
+    {
+      "vaso": "6L-retentor-meia-sombra",
+      "horas_ate_precisar": null,
+      "depl_final_sobre_limite": 0.05
+    }
+  ]
+}

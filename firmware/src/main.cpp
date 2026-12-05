@@ -3,6 +3,13 @@
 #include <DHT.h>
 #include <BH1750.h>
 #include <NimBLEDevice.h>
+#include <esp_system.h>
+#include <Preferences.h>
+#include "modelo_rega.h"
+#include "indice_secagem.h"
+#ifdef MODO_BENCHMARK
+#include "benchmark.h"
+#endif
 
 #define PINO_DHT      18
 #define TIPO_DHT      DHT11
@@ -29,11 +36,17 @@ const char* NOME_BLE     = "FitoSfera";
 // Comandos escritos pelo app na característica de comando
 //   [0x01]       mede e envia agora
 //   [0x02, seq]  confirma que o app recebeu e processou o pacote de número seq
+//   [0x03]       a planta foi regada agora: zera o índice de secagem
 #define CMD_MEDIR_AGORA 0x01
 #define CMD_CONFIRMAR   0x02
+#define CMD_REGOU       0x03
 
-// Os sensores só são lidos a cada ciclo de envio (ou a pedido do app)
-const unsigned long INTERVALO_MS = 5UL * 60UL * 1000UL;
+// Byte de probabilidade quando o modelo ainda não tem uma rega de referência
+#define PROB_AUSENTE    0xFF
+
+// Os sensores são lidos e o pacote é enviado a cada minuto (e também a pedido do app). Com leituras próximas,
+// a soma da luz do dia acompanha as mudanças de verdade, em vez de ligar dois pontos distantes por uma reta
+const unsigned long INTERVALO_MS = 60UL * 1000UL;
 // Se algum sensor falhar, tenta de novo logo, até MAX_TENTATIVAS vezes; na última, envia o que houver
 const unsigned long REPETICAO_MS = 5000;
 const int MAX_TENTATIVAS = 3;
@@ -45,6 +58,17 @@ volatile bool pedidoDoApp = false;
 
 // Intervalos maiores que isso sem leitura de luz não entram na soma: o dado fica de fora, em vez de inventado
 const unsigned long LACUNA_MAX_MS = 15UL * 60UL * 1000UL;
+
+// Modelo de "precisa de água" (ia/). O índice e o histórico de regas ficam na flash (NVS),
+// gravados a cada rega e a cada SALVAR_MS, para sobreviver a um reinício. O tempo com o nó
+// desligado não entra na conta
+IndiceSecagem indice;
+Preferences nvs;
+const unsigned long SALVAR_MS = 10UL * 60UL * 1000UL;
+unsigned long ultimoSalvoMs = 0;
+unsigned long ultimaAmostraMs = 0;
+bool haAmostraAnterior = false;
+uint8_t probPercent = PROB_AUSENTE;
 
 DHT dht(PINO_DHT, TIPO_DHT);
 BH1750 sensorLuz(ENDERECO_LUX);
@@ -64,6 +88,7 @@ uint8_t seqPacote = 0;
 // Instante da última confirmação do app; os segundos desde ele vão em todo pacote
 unsigned long ultimoSucessoMs = 0;
 volatile bool confirmacaoRecebida = false;
+volatile bool regaRegistrada = false;
 volatile uint8_t confirmacaoSeq = 0;
 uint8_t seqAguardando = 0;
 bool aguardandoConfirmacao = false;
@@ -90,6 +115,8 @@ class CallbacksDoComando : public NimBLECharacteristicCallbacks {
     } else if (n >= 2 && dados[0] == CMD_CONFIRMAR) {
       confirmacaoSeq = dados[1];
       confirmacaoRecebida = true;
+    } else if (n >= 1 && dados[0] == CMD_REGOU) {
+      regaRegistrada = true;
     }
   }
 };
@@ -145,7 +172,7 @@ void escrever32(uint8_t* destino, uint32_t v) {
   destino[3] = (v >> 24) & 0xFF;
 }
 
-// Pacote de 19 bytes:
+// Pacote de 20 bytes (o máximo de uma notificação sem negociar MTU):
 //   [0]     número de sequência, uint8 (volta a 0 depois de 255)
 //   [1..2]  id do reinício, uint16
 //   [3..6]  luz acumulada desde que ligou, uint32, lux x minutos (volta a 0 ao estourar)
@@ -153,12 +180,13 @@ void escrever32(uint8_t* destino, uint32_t v) {
 //   [11..12] temperatura, int16, centésimos de °C (TEMP_AUSENTE = sem leitura)
 //   [13..14] umidade, uint16, centésimos de % (UMID_AUSENTE = sem leitura)
 //   [15..18] luz agora, uint32, lux (LUX_AUSENTE = sem leitura)
+//   [19]     probabilidade de precisar de água, 0..100 % (PROB_AUSENTE = sem rega registrada)
 // Devolve true se havia um celular inscrito para receber a notificação
 bool enviarPacote(float temp, float umid, float lux) {
   uint32_t acumulado = (uint32_t)(uint64_t)(luxSegundos / 60.0);
   uint32_t segundosSemSucesso = (millis() - ultimoSucessoMs) / 1000;
 
-  uint8_t pacote[19];
+  uint8_t pacote[20];
   pacote[0] = ++seqPacote;
   escrever16(pacote + 1, idReinicio);
   escrever32(pacote + 3, acumulado);
@@ -166,6 +194,7 @@ bool enviarPacote(float temp, float umid, float lux) {
   escrever16(pacote + 11, isnan(temp) ? (uint16_t)TEMP_AUSENTE : (uint16_t)(int16_t)lroundf(temp * 100.0f));
   escrever16(pacote + 13, isnan(umid) ? UMID_AUSENTE : (uint16_t)lroundf(umid * 100.0f));
   escrever32(pacote + 15, isnan(lux) ? LUX_AUSENTE : (uint32_t)lroundf(lux));
+  pacote[19] = probPercent;
 
   caracteristicaLeitura->setValue(pacote, sizeof(pacote));
 
@@ -216,9 +245,75 @@ void integrarLuz(float lux) {
   luxAnteriorMs = agora;
 }
 
+void salvarIndice() {
+  nvs.putBytes("indice", &indice, sizeof(indice));
+  ultimoSalvoMs = millis();
+}
+
+void carregarIndice() {
+  nvs.begin("fitosfera", false);
+  IndiceSecagem salvo;
+  if (nvs.getBytesLength("indice") == sizeof(salvo) && nvs.getBytes("indice", &salvo, sizeof(salvo)) == sizeof(salvo)) {
+    indice = salvo;
+    Serial.printf("# indice restaurado: ativo=%d, %.1f h desde a rega, %.1f kPa.h, %u regas no historico\n",
+                  indice.ativo, indice.horas, indice.somaVpd, indice.nHistorico);
+  }
+}
+
+// O app avisou que a planta foi regada: o índice volta a zero e a referência do vaso se atualiza
+void tratarRega() {
+  if (!regaRegistrada) return;
+  regaRegistrada = false;
+  indice.regou();
+  ultimaAmostraMs = millis();  // a contagem do novo ciclo começa agora
+  salvarIndice();
+  pedidoDoApp = true;  // envia logo um pacote com a probabilidade zerada
+  Serial.printf("# rega registrada; referencia do vaso = %.1f kPa.h\n", indice.referencia());
+}
+
+// Soma a leitura ao índice e roda o modelo. Só leituras completas entram; o passo de tempo
+// é limitado a LACUNA_MAX_MS, como na integral da luz
+void atualizarModelo(float temp, float umid, float lux) {
+  unsigned long agora = millis();
+  if (haAmostraAnterior && indice.ativo) {
+    unsigned long dtMs = agora - ultimaAmostraMs;
+    if (dtMs > LACUNA_MAX_MS) dtMs = LACUNA_MAX_MS;
+    indice.passo(temp, umid, lux, dtMs / 3600000.0f);
+  }
+  ultimaAmostraMs = agora;
+  haAmostraAnterior = true;
+
+  if (!indice.ativo) {
+    probPercent = PROB_AUSENTE;
+    return;
+  }
+  float x[MODELO_N_ATRIBUTOS];
+  indice.vetor(x);
+  probPercent = (uint8_t)lroundf(modeloProbabilidade(x) * 100.0f);
+  if (agora - ultimoSalvoMs >= SALVAR_MS) salvarIndice();
+}
+
 void imprimirCampo(float valor, int casas) {
   if (isnan(valor)) Serial.print("-");
   else              Serial.print(valor, casas);
+}
+
+// Por que o ESP32 reiniciou da última vez. Um reinício leva cerca de um segundo e
+// passa despercebido, mas muda o id de reinício e zera o contador de luz
+const char* motivoDoReinicio() {
+  switch (esp_reset_reason()) {
+    case ESP_RST_POWERON:   return "ligado na energia";
+    case ESP_RST_EXT:       return "pino de reset";
+    case ESP_RST_SW:        return "pedido pelo codigo";
+    case ESP_RST_PANIC:     return "travamento do codigo (panic)";
+    case ESP_RST_INT_WDT:   return "watchdog de interrupcao";
+    case ESP_RST_TASK_WDT:  return "watchdog de tarefa";
+    case ESP_RST_WDT:       return "outro watchdog";
+    case ESP_RST_DEEPSLEEP: return "saiu do deep sleep";
+    case ESP_RST_BROWNOUT:  return "queda de tensao (brownout)";
+    case ESP_RST_SDIO:      return "SDIO";
+    default:                return "desconhecido";
+  }
 }
 
 void setup() {
@@ -230,7 +325,12 @@ void setup() {
   idReinicio = (uint16_t)(esp_random() & 0xFFFF);
 
   Serial.println();
+  Serial.printf("# reinicio: %s\n", motivoDoReinicio());
   listarDispositivosI2C();
+  carregarIndice();
+#ifdef MODO_BENCHMARK
+  rodarBenchmark();
+#endif
 
   dht.begin();
 
@@ -239,11 +339,12 @@ void setup() {
 
   iniciarBle();
 
-  Serial.println("tempo_s, temp_c, umidade_pct, lux, lux_min_acum, seg_sem_sucesso, enviado");
+  Serial.println("tempo_s, temp_c, umidade_pct, lux, lux_min_acum, seg_sem_sucesso, indice_kpah, prob_pct, enviado");
 }
 
 void loop() {
   tratarConfirmacao();
+  tratarRega();
 
   bool pedido = pedidoDoApp;
   if (!pedido && (long)(millis() - proximaLeitura) < 0) return;
@@ -271,14 +372,18 @@ void loop() {
   tentativas = 0;
   proximaLeitura = millis() + INTERVALO_MS;
 
+  if (completo) atualizarModelo(temp, umid, lux);
+
   bool enviado = enviarPacote(temp, umid, lux);
 
   Serial.printf("%lu, ", millis() / 1000);
   imprimirCampo(temp, 1); Serial.print(", ");
   imprimirCampo(umid, 1); Serial.print(", ");
   imprimirCampo(lux, 0);  Serial.print(", ");
-  Serial.printf("%lu, %lu, %s\n",
+  Serial.printf("%lu, %lu, ",
                 (unsigned long)(luxSegundos / 60.0),
-                (millis() - ultimoSucessoMs) / 1000,
-                enviado ? "sim" : "sem celular");
+                (millis() - ultimoSucessoMs) / 1000);
+  if (indice.ativo) Serial.printf("%.2f, %u, ", indice.somaVpd, probPercent);
+  else              Serial.print("-, -, ");
+  Serial.println(enviado ? "sim" : "sem celular");
 }

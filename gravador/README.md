@@ -37,6 +37,10 @@ Se o gravador for interrompido e voltar a rodar, ele acrescenta ao mesmo arquivo
 .venv/bin/python gravador/qualidade.py dados/mensagens.csv --eventos dados/eventos.csv
 ```
 
+O gravador aceita o pacote de 20 bytes do firmware atual (coluna `prob_pct`, a chance de precisar de água) e o
+de 19 bytes da AP2. O período padrão do `qualidade.py` é o do firmware atual, 60 s; para reanalisar a campanha
+da AP2 (envio a cada 5 min), acrescente `--periodo 300`.
+
 No fim, gere o arquivo limpo e a figura do relatório:
 
 ```bash

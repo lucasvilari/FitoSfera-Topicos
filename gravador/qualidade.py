@@ -67,7 +67,8 @@ def ler_mensagens(caminho):
     validas, fora = [], []
     with open(caminho, newline="", encoding="utf-8") as arquivo:
         for linha in csv.DictReader(arquivo):
-            if linha.get("tamanho") != str(protocolo.TAMANHO_PACOTE) or linha.get("seq") in ("", None):
+            tamanhos = (str(protocolo.TAMANHO_PACOTE), str(protocolo.TAMANHO_PACOTE_AP2))
+            if linha.get("tamanho") not in tamanhos or linha.get("seq") in ("", None):
                 fora.append(linha)
                 continue
             validas.append({
@@ -218,7 +219,7 @@ def relatorio(caminho, caminho_eventos, periodo, inicio=None, fim=None, saida=sy
 
     p("\n## Contagens")
     p(f"linhas no arquivo           {len(validas) + len(fora)}")
-    p(f"fora do contrato            {len(fora)}  (tamanho diferente de {protocolo.TAMANHO_PACOTE} bytes)")
+    p(f"fora do contrato            {len(fora)}  (tamanho diferente de {protocolo.TAMANHO_PACOTE_AP2} ou {protocolo.TAMANHO_PACOTE} bytes)")
     p(f"repetidas (descartadas)     {duplicatas}")
     p(f"leituras unicas             {len(unicas)}")
     p(f"  extras (fora do ciclo)    {extras}  (assinatura ao reconectar ou comando 0x01)")

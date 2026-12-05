@@ -1,0 +1,59 @@
+% =====================================================================
+%  Resumo e abstract
+% =====================================================================
+
+\begin{resumo}
+Quem cultiva plantas em casa decide quando regar pela aparência da
+planta, e só percebe o problema quando ela já murchou. O FitoSfera mede o
+ambiente com um nó ESP32, um DHT11 e um sensor de luz BH1750, e conversa
+por Bluetooth Low Energy com o aplicativo no celular. Este relatório
+documenta o terceiro ciclo: um modelo que estima, a cada minuto e no
+próprio chip, a chance de o vaso precisar de água. Sem vasos pesados à
+disposição, a equipe gerou os rótulos com um balanço hídrico FAO-56 de 18
+vasos simulados sob quase três anos de clima horário de Teresina (ERA5),
+e validou separando vasos inteiros do treino. A partir das leituras, o nó
+acumula, desde a última rega, um índice de secagem baseado no déficit de
+pressão de vapor e o compara com o das últimas regas do mesmo vaso. Uma
+floresta aleatória de 8 árvores, com limiares inteiros, cabe em 2\,400
+bytes e tem F1 de 0,563 na classe \enquote{precisa de água} em vasos
+fora do treino, contra 0,273 de uma regra fixa; o modelo de antes da
+otimização ocupava cerca de 247 kB e tinha F1 de 0,469. O código em C
+reproduz o Python com diferença abaixo de $10^{-6}$. O aplicativo mostra
+a chance, avisa acima de 32\,\% e manda ao nó um comando quando o
+usuário registra uma rega. Dos 26 requisitos, 15 foram atendidos, 6 em
+parte e 5 aguardam as medidas no chip e uma campanha de oito horas. O
+ponto fraco é que os rótulos são simulados: sobre os dados reais do ciclo
+anterior, o modelo avisou mais cedo do que a simulação indicava.
+
+\textbf{Palavras-chave}: internet das coisas; ESP32; aprendizado de
+máquina embarcado; floresta aleatória; irrigação.
+\end{resumo}
+
+\begin{resumo}[Abstract]
+\begin{otherlanguage*}{english}
+People who grow plants at home decide when to water by how the plant
+looks, and notice problems only after it has wilted. FitoSfera measures
+the environment with an ESP32 node, a DHT11 and a BH1750 light sensor,
+and talks over Bluetooth Low Energy to the app on the user's phone. This
+report documents the third cycle: a model that estimates, every minute
+and on the chip itself, the chance that the pot needs water. With no
+weighed pots available, the team generated labels with an FAO-56 water
+balance of 18 simulated pots under almost three years of hourly weather
+for Teresina (ERA5), and validated by holding whole pots out of training.
+From the readings, the node accumulates, since the last watering, a
+drying index based on the vapour pressure deficit and compares it with
+the index at the pot's last waterings. A random forest of 8 trees with
+integer thresholds fits in 2,400 bytes and reaches an F1 of 0.563 on the
+\enquote{needs water} class for unseen pots, against 0.273 for a fixed
+rule; the model before optimization took about 247 kB and scored 0.469.
+The C code reproduces Python with differences below $10^{-6}$. The app
+shows the chance, notifies above 32\,\% and sends the node a command when
+the user logs a watering. Of 26 requirements, 15 were met, 6 partially
+and 5 await on-chip measurements and an eight-hour campaign. The weak
+point is that labels are simulated: on the real data from the previous
+cycle, the model warned earlier than the simulation suggested.
+
+\textbf{Keywords}: internet of things; ESP32; embedded machine learning;
+random forest; irrigation.
+\end{otherlanguage*}
+\end{resumo}

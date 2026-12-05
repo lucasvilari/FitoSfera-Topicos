@@ -17,7 +17,7 @@ import protocolo
 import qualidade
 
 T0 = 1792800000.0  # um instante qualquer
-P = protocolo.PERIODO_S
+P = 300  # os cenários foram escritos para o período da AP2
 
 
 def pacote(seq, boot, acum, sem_sucesso, temp=30.0, umid=50.0, lux=1000):

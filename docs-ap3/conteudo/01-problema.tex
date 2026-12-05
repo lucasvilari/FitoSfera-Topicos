@@ -1,0 +1,180 @@
+% =====================================================================
+%  Capítulo 1 — O problema
+% =====================================================================
+\chapter{O problema}
+\label{cap:problema}
+\rubricaJustificativa
+
+\section{Contexto}
+
+Pequenos jardins, hortas em varanda e vasos dentro de casa são cuidados
+por pessoas que, em geral, não têm formação agronômica. Elas decidem
+quando regar, se devem mover um vaso para perto da janela ou se a planta
+está sofrendo com o calor olhando para a planta. Isso tem dois problemas.
+Primeiro, quando a planta mostra o sintoma (folha murcha, amarelada ou
+queimada), o dano já aconteceu, porque ela responde ao ambiente com horas
+ou dias de atraso. Segundo, o que é adequado depende da espécie: a mesma
+umidade que faz bem a uma samambaia pode fazer mal a uma suculenta no
+vaso ao lado.
+
+Em Teresina a situação é mais difícil. A temperatura fica acima de
+\SI{30}{\celsius} em boa parte do ano e, entre agosto e outubro, na
+estação seca, a umidade relativa do ar cai bastante. Plantas trazidas de
+outras regiões sofrem justamente com essas duas grandezas, e a avaliação
+a olho não percebe a mudança a tempo.
+
+A ideia do projeto surgiu de uma conversa de um dos integrantes com a
+avó, Teresinha, que cuida de plantas no jardim de casa. Ela relatou duas
+dificuldades: lembrar quando foi a última rega de cada planta e saber
+quais são as condições adequadas para cada uma. O integrante conhece de
+perto a rotina dela e mora perto, o que torna o jardim um lugar acessível
+para instalar o nó.
+
+\subsection*{Onde o nó fica, e onde está o primeiro ponto com internet}
+
+O nó saiu da bancada na AP2. Ele foi instalado em dois lugares, sempre a
+cerca de \SI{1}{\metre} do chão e ligado a um carregador USB de
+\SI{5}{\volt} na tomada: num quarto fechado, sobre uma mesa, e num jardim
+aberto, fora da casa. A campanha de coleta rodou num quarto, junto a uma janela aberta, com sol direto em parte do dia, com o nó a \SI{50}{\centi\metre} do chão. O primeiro equipamento capaz de receber as
+leituras e levá-las adiante é o \emph{central} BLE: na campanha, o
+notebook que rodou o gravador, a cerca de \SI{5}{\metre} do nó
+(Seção~\ref{sec:caminho}); no produto, o celular de quem cuida do jardim.
+
+A distância máxima com comunicação de sucesso foi de cerca de 20 a
+\SI{25}{\metre} dentro da casa, com várias paredes no caminho, e de cerca
+de 45 a \SI{50}{\metre} no ambiente aberto, com uma parede só (\CT{21}).
+A casa tem WiFi, e o roteador seria o primeiro ponto com internet numa
+solução por WiFi, mas o projeto não depende dele: no BLE o roteador nem
+entra no caminho do dado.
+
+Daí sai o requisito de alcance (\RNF{06}). Num jardim doméstico, o
+celular de quem cuida das plantas fica a no máximo cerca de
+\SI{10}{\metre} do nó, quase sempre com uma ou duas paredes no caminho.
+O enlace medido alcança o dobro disso dentro de casa, então o produto não
+precisa de infraestrutura nova.
+
+\section{Pergunta de projeto}
+
+\begin{quote}
+\textbf{Como podemos} informar agricultores domésticos e donos de
+jardim, com base em medições de temperatura, umidade e luz,
+\textbf{para que} cuidem de cada planta segundo o que a espécie exige,
+\textbf{de modo que} saibam quando regar ou reposicionar um vaso antes
+de a planta mostrar sinais de dano\textbf{?}
+\end{quote}
+
+Na \rotuloAP\ a pergunta ganhou um recorte, o da proposta de IA da equipe:
+\emph{este vaso já precisa de água?} É a dúvida que a Teresinha relatou
+(\enquote{quando foi a última rega?}) e a que mais mata planta em casa,
+por falta ou por excesso. Uma regra de calendário erra nas semanas secas e
+nas úmidas; o FitoSfera responde com o que o ar fez desde a última rega.
+
+\section{Quem usa o sistema, e o que muda para essa pessoa}
+
+O usuário é um agricultor doméstico ou dono de jardim, como a Teresinha.
+Pode ser alguém que só quer manter as plantas vivas sem muito esforço, ou
+alguém que cultiva hortaliças e frutos e quer acompanhar o tempo até a
+colheita. Hoje essa pessoa decide pela aparência da planta e pela memória
+(\enquote{acho que reguei anteontem}). Com o FitoSfera, ela passa a
+contar com medições do ambiente onde a planta está, comparadas pelo
+aplicativo com o que a espécie exige, avisos acionáveis
+(\enquote{mover a planta Y para um lugar mais iluminado}) e um registro
+de cada planta.
+
+Quatro características do produto determinam o que o nó precisa fazer.
+É delas que saem os requisitos do Capítulo~\ref{cap:requisitos}:
+
+\begin{table}[H]
+\centering
+\caption{Do produto ao nó sensor}
+\label{tab:produto-no}
+\footnotesize
+\begin{tabular}{@{}L{4.6cm}L{9.4cm}@{}}
+\toprule
+\textbf{Característica do produto} & \textbf{Consequência para o nó} \\
+\midrule
+Monitora umidade, temperatura e luz &
+  Três grandezas. Na AP2 a luz deixou de ser claro/escuro e passou a ser
+  medida em lux (BH1750), porque o que a espécie exige é uma quantidade
+  de luz por dia, e não um estado (\DP{2}). \\
+Compara com o que cada espécie exige &
+  A comparação mudou para o aplicativo, que conhece a planta
+  cadastrada; o nó só mede e entrega (\DP{3}). \\
+Fala com o celular de quem cuida do jardim &
+  O celular é o central: o nó não precisa de roteador, senha de rede nem
+  servidor. O enlace é BLE (\DP{11}). \\
+Avisa quando o vaso provavelmente precisa de água &
+  O nó acumula o índice de secagem desde a última rega e roda o modelo; o
+  aplicativo avisa e, quando a pessoa registra a rega, manda o nó zerar o
+  índice (\DP{12}, Capítulo~\ref{cap:modelo}). \\
+Registra o que aconteceu, com hora &
+  O nó não tem relógio: quem carimba a hora é o central, na chegada do
+  pacote (\DP{10}). A luz de um período longo sem comunicação não se
+  perde, porque o nó a acumula (\DP{8}). \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pela equipe.}
+\end{table}
+
+As plantas respondem ao ambiente em horas. Na AP1 o nó lia os sensores a
+cada \SI{2}{\second}, e na AP2 a cada \SI{300}{\second}. Na \rotuloAP\ o
+período passou a \SI{60}{\second} (\DP{9}): o índice de secagem e a luz do
+dia são integrais, e uma amostra por minuto as soma com erro menor, a um
+custo de rádio que o BLE nem sente.
+
+\section{Escopo deste ciclo}
+
+\noindent\textbf{Está neste ciclo (\moduloDoCiclo):}
+\begin{itemize}
+  \item o nó da AP2 (ESP32, DHT11 e BH1750, enlace BLE com confirmação da
+    aplicação), agora com leitura a cada \SI{60}{\second} e pacote de
+    \SI{20}{\byte};
+  \item um \emph{pipeline} de dados com clima real de Teresina (ERA5) e
+    rótulos gerados por um simulador de balanço hídrico de vasos;
+  \item o treino, a validação por vaso e a otimização (poda e quantização)
+    de um classificador de \enquote{precisa de água};
+  \item o modelo rodando no ESP32, com o índice de secagem acumulado no nó
+    e guardado na \emph{flash};
+  \item o aplicativo FitoSfera como central do nó: mostra a chance, avisa
+    acima do limiar e, ao registrar uma rega, zera o índice no nó;
+  \item o plano de operação e segurança (Seção~\ref{sec:operacao}).
+\end{itemize}
+
+\noindent\textbf{Não está neste ciclo, e por quê:}
+\begin{itemize}
+  \item \textbf{Rótulos de vasos reais:} exigiriam uma balança ou uma
+    sonda de solo por vaso e semanas de regas. O modelo aprende do
+    simulador, e isso é declarado em cada resultado (\DP{13}).
+  \item \textbf{MQTT e servidor:} a proposta de IA previa o modelo num
+    servidor. Ele foi para o nó, que só fala BLE (\DP{12}).
+  \item \textbf{Pergunta de \emph{feedback} ao usuário} (\enquote{precisava
+    mesmo regar?}): está na proposta, mas exige retreinar com as respostas.
+    Fica para o próximo ciclo.
+  \item \textbf{Pareamento com \emph{bonding}:} o nó continua aceitando
+    qualquer central ao alcance (Seção~\ref{sec:operacao}).
+  \item \textbf{Bateria e \emph{deep sleep}:} o nó continua na tomada
+    (Apêndice~\ref{ap:energia}).
+\end{itemize}
+
+\section{Soluções existentes}
+
+\begin{itemize}
+  \item \textbf{Sensores comerciais de planta via BLE} (por exemplo, o
+    Xiaomi Flower Care): ficam espetados no vaso e medem umidade do solo,
+    temperatura e luz. Usam a mesma tecnologia que o FitoSfera adotou na
+    AP2, o que confirma que BLE basta para a distância de uma casa. Mas o
+    código é fechado, cada vaso precisa de uma unidade e eles não medem a
+    umidade do ar.
+  \item \textbf{Aplicativos de lembrete de cuidado} (por exemplo,
+    Planta): sugerem rega por calendário e por espécie, mas não medem
+    nada. O lembrete é o mesmo na semana mais úmida e na mais seca do
+    ano, que é o erro que o FitoSfera quer evitar.
+  \item \textbf{Estações de monitoramento e irrigação agrícola:} medem
+    com precisão, mas exigem \emph{gateway}, assinatura e instalação que
+    não cabem numa varanda.
+\end{itemize}
+
+Nenhuma dessas soluções junta, a baixo custo, medições do ambiente e
+comparação para cada espécie no celular do usuário. A arquitetura em
+camadas usada no Capítulo~\ref{cap:arquitetura} segue
+\citeonline{alfuqaha2015}.
