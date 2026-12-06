@@ -404,9 +404,24 @@ export const TEXTOS = {
     abaixoDoIdeal: 'Abaixo do ideal',
     dentroDoIdeal: 'Dentro do ideal',
     acimaDoIdeal: 'Acima do ideal',
-    chanceDeRega: (percentual: number) => `Chance de o vaso já precisar de água: ${percentual}%`,
-    explicacaoDaChanceDeRega:
+  },
+
+  chanceDeRega: {
+    titulo: 'Precisa de água?',
+    porcentagem: (porcento: number) => `${porcento}%`,
+    legenda: 'de chance de o vaso já estar seco',
+    limiar: (porcento: number) => `aviso a partir de ${porcento}%`,
+    naoPrecisa: {
+      titulo: 'Ainda não',
+      texto: 'Pelo que o sensor mediu desde a última rega, o vaso ainda deve ter água.',
+    },
+    precisa: {
+      titulo: 'Provavelmente sim',
+      texto: 'Confira a terra com o dedo e, se estiver seca, regue e registre a rega.',
+    },
+    explicacao:
       'Estimativa do sensor, pelo calor, pela secura do ar e pela luz desde a última rega registrada. Registre cada rega para ela continuar certa.',
+    falado: (porcento: number, veredito: string) => `Chance de o vaso já estar seco: ${porcento}%. ${veredito}.`,
   },
 
   cuidados: {

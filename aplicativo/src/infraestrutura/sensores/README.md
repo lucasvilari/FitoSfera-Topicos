@@ -24,7 +24,7 @@ A luminosidade é `null` quando o sensor de luz não respondeu mas os outros doi
 | Valor de `EXPO_PUBLIC_SENSOR` | Implementação | Comportamento |
 | --- | --- | --- |
 | vazio | Depende do ambiente | Em desenvolvimento usa o simulado; em produção usa o Bluetooth. |
-| `bluetooth` | [`CentralDeSensoresBluetooth`](CentralDeSensoresBluetooth.ts) | O sensor físico do [firmware](../../../../firmware/README.md), por BLE. Sem o módulo nativo (Expo Go, web), vira o indisponível. |
+| `bluetooth` | [`CentralDeSensoresBluetooth`](CentralDeSensoresBluetooth.ts) | O sensor físico do [firmware](../../../../firmware/README.md), por BLE. Na web, usa o Web Bluetooth do navegador quando ele existe (Chromium); sem ele e sem o módulo nativo (Expo Go), vira o indisponível. |
 | `indisponivel` ou qualquer outro valor | [`SensorIndisponivel`](SensorIndisponivel.ts) | Nunca tem leitura; as plantas aparecem como "sem dados". |
 | `simulado` | [`SensorSimulado`](SensorSimulado.ts) | Para desenvolvimento. Gera leituras de um ambiente de casa que variam ao longo do dia, a cada 5 segundos. |
 
@@ -93,6 +93,7 @@ web o app continua abrindo, com o sensor indisponível.
 | [`DecodificadorDoPacote.ts`](DecodificadorDoPacote.ts) | Pacotes legado (8 bytes), da AP2 (19 bytes) e atual (20 bytes, com a chance de precisar de água), em base64 → medições e metadados. Testado contra exemplos do firmware. |
 | [`ClienteBle.ts`](ClienteBle.ts) | O pedaço da biblioteca de que o sensor precisa. |
 | [`ClienteBlePlx.ts`](ClienteBlePlx.ts) | A implementação com a `react-native-ble-plx` e o pedido de permissões. É o único arquivo que importa a biblioteca, e só é carregado quando o módulo nativo existe. |
+| [`ClienteBleWeb.ts`](ClienteBleWeb.ts) | A implementação com o Web Bluetooth do navegador, para a prévia web falar com o sensor de verdade num computador (`EXPO_PUBLIC_SENSOR=bluetooth npm run web`, no Chromium; no Linux, com `--enable-experimental-web-platform-features`). A busca abre o seletor de dispositivos do navegador. |
 | [`SensorBluetooth.ts`](SensorBluetooth.ts) | Implementa `SensorDeAmbiente` e `PareamentoDoSensor` (em `aplicacao/portas/`): conexão, reconexão e pareamento. |
 | [`CentralDeSensoresBluetooth.ts`](CentralDeSensoresBluetooth.ts) | Mantém os dispositivos pareados separados e escolhe uma conexão por ID. |
 | [`FontesDosJardins.ts`](FontesDosJardins.ts) | Resolve o sensor associado ao jardim; sem associação, usa o indisponível. |

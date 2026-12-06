@@ -116,8 +116,8 @@ PlatformIO no ambiente \texttt{esp32dev}. As bibliotecas são
 \caminho{firmware/include/indice_secagem.h} (71 linhas) e o modelo,
 gerado, em \caminho{firmware/include/modelo_rega.h}. Compilado no
 ambiente \texttt{esp32dev}, usa \SI{35860}{\byte} de RAM estática
-(10,9\,\%) e \SI{624061}{\byte} de \emph{flash} (47,6\,\%): o modelo, a
-NVS e o código novo somaram \SI{7.5}{\kilo\byte} ao \emph{firmware} da
+(10,9\,\%) e \SI{624285}{\byte} de \emph{flash} (47,6\,\%): o modelo, a
+NVS e o código novo somaram \SI{7.9}{\kilo\byte} ao \emph{firmware} da
 AP2. O nó passa pelos estados abaixo, que são os mesmos do orçamento de
 energia (Apêndice~\ref{ap:energia}):
 
@@ -323,7 +323,7 @@ repositório na \rotuloAP, na pasta \caminho{aplicativo/}. O
 o aplicativo não tem cópia própria. A arquitetura dele é em camadas
 (domínio, aplicação, infraestrutura e apresentação), com portas e
 adaptadores, e o BLE é um adaptador como outro qualquer. As mudanças da
-\rotuloAP\ foram cinco, cada uma com testes:
+\rotuloAP\ foram seis, cada uma com testes:
 
 \begin{itemize}
   \item \textbf{Decodificador} (\caminho{DecodificadorDoPacote.ts}): aceita
@@ -347,14 +347,19 @@ adaptadores, e o BLE é um adaptador como outro qualquer. As mudanças da
     água}, com a porcentagem no corpo. O aviso é lembrado até a chance
     cair, então sai uma vez por ciclo de rega, e respeita a janela de
     horário de lembretes da pessoa.
-  \item \textbf{Tela da planta}: abaixo das condições, a linha
-    \enquote{Chance de o vaso já precisar de água: 47\,\%}, com a
-    explicação de que é uma estimativa do sensor.
+  \item \textbf{Tela da planta}: abaixo das condições, o cartão
+    \enquote{Precisa de água?} mostra a chance em número e numa barra com
+    a marca do limiar de 32\,\%, e diz em palavras o que ela significa
+    (\enquote{Ainda não} ou \enquote{Provavelmente sim}); acima do limiar,
+    o cartão muda para o tom de atenção, como o aviso.
 \end{itemize}
 
-A verificação de tipos passa sem erro e a suíte do aplicativo tem 124
-arquivos e \num{1257} testes, todos passando, 16 deles novos nesta entrega
-(\CT{27}). Desfazer uma rega no aplicativo apaga o registro, mas não
+Para testar sem um celular Android, a prévia web ganhou um cliente BLE
+próprio, \caminho{ClienteBleWeb.ts}, com o Web Bluetooth do navegador: no
+Chromium, o aplicativo inteiro fala com o nó de verdade, e só a camada da
+biblioteca do Android fica de fora. A verificação de tipos passa sem erro
+e a suíte do aplicativo tem 125 arquivos e \num{1266} testes, todos
+passando, 25 deles novos nesta entrega (\CT{27}). Desfazer uma rega no aplicativo apaga o registro, mas não
 desfaz o \texttt{03} que o nó já recebeu.
 
 \section{Tratamento do sinal}

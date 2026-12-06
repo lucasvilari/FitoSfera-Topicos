@@ -304,15 +304,16 @@ python gravador/gravador.py --saida ensaios/ct17.csv --eventos ensaios/ct17-even
 \end{quadroCT}
 
 \begin{quadroCT}{27}{aviso e comando de rega no aplicativo}
-\linhaCT{Requisito verificado}{\RF{07}, \RF{16}, \RF{17}}
+\linhaCT{Requisito verificado}{\RF{07}, \RF{15}, \RF{16}, \RF{17}}
 \linhaCT{Objetivo}{Verificar a leitura do byte 19, o aviso acima do limiar e o envio do comando \texttt{03}.}
-\linhaCT{Material}{\caminho{aplicativo/}, Node.js.}
+\linhaCT{Material}{\caminho{aplicativo/}, Node.js; para o teste com o nó, o Chromium do notebook com Web Bluetooth.}
 \linhaCT{Procedimento}{1. Em \caminho{aplicativo/}: \texttt{npm} \texttt{ci}, \texttt{npm} \texttt{run} \texttt{typecheck} e \texttt{npm} \texttt{test}.\newline
-  2. Conferir os testes de \texttt{DecodificadorDoPacote}, \texttt{SensorBluetooth}, \texttt{RegistrarRega} e \texttt{AvisoDeRegaPeloModelo}.}
+  2. Conferir os testes de \texttt{DecodificadorDoPacote}, \texttt{SensorBluetooth}, \texttt{ClienteBleWeb}, \texttt{RegistrarRega} e \texttt{AvisoDeRegaPeloModelo}.\newline
+  3. Com o nó ligado: \texttt{EXPO\_PUBLIC\_SENSOR=bluetooth} \texttt{npm} \texttt{run} \texttt{web}, abrir no Chromium (no Linux, com \texttt{-{}-enable-experimental-web-platform-features}), parear, abrir a planta e registrar uma rega, com a serial do nó aberta.}
 \linhaCT{Resultado esperado}{Todos passando: \texttt{0xFF} vira \enquote{sem chance}; aviso acima de 0,32, um por ciclo; \texttt{03} na rega de agora ou na próxima conexão; falha do sensor não desfaz a rega.}
-\linhaCT{Resultado obtido}{124 suítes e 1\,257 testes passando; \texttt{typecheck} sem erros.}
+\linhaCT{Resultado obtido}{125 suítes e 1\,266 testes passando; \texttt{typecheck} sem erros. Em 06/12/2026, o aplicativo rodou na prévia web, no Chromium do notebook, ligado ao nó real pelo Web Bluetooth (\caminho{ClienteBleWeb.ts}): pareou, confirmou cada pacote (a serial mostra \texttt{\# confirmado seq}), mostrou a chance de 2\,\%, igual ao \texttt{prob\_pct} da serial, e, com o nó ao sol direto (\SI{75434}{lux}), \enquote{Registrar rega} levou o \texttt{03} ao nó no mesmo segundo (13:56:23, \texttt{\# rega registrada; referencia do vaso = 23.8 kPa.h}), com o índice zerado. Só a camada da biblioteca do Android (\texttt{react-native-ble-plx}) ficou de fora.}
 \linhaCT{Veredito}{\aprovado}
-\linhaCT{Evidência}{Saída do \texttt{npm test}.}
+\linhaCT{Evidência}{Saída do \texttt{npm test}; \caminho{ensaios-ap3/app-ble/}: \texttt{serial.log}, \texttt{app-sol-antes.png} e \texttt{app-sol-depois.png}.}
 \end{quadroCT}
 
 \begin{quadroCT}{28}{campanha de 8 h com o modelo}

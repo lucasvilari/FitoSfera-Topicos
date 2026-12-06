@@ -349,14 +349,14 @@ Acurácia (por vaso) & 0,868 & 0,888 & $+$0,020 \\
 Atributos usados & 6 & 3 & $-$50\,\% \\
 Nós & \num{27492} & 472 & $-$98,3\,\% \\
 Tabelas na \emph{flash} (kB) & 247,5 & 2,4 & $-$99,0\,\% \\
-\emph{Firmware} inteiro na \emph{flash} (kB) & 876,8$^{a}$ & 624,1 & $-$28,8\,\% \\
+\emph{Firmware} inteiro na \emph{flash} (kB) & 877,0$^{a}$ & 624,3 & $-$28,8\,\% \\
 RAM estática do \emph{firmware} (kB) & 35,9 & 35,9 & 0 \\
 RAM de pico da inferência (pilha, B) & 0$^{c}$ & 0$^{c}$ & --- \\
 Latência de inferência (\si{\micro\second}, \SI{80}{\mega\hertz}) & 969,2 & 27,4 & $-$97,2\,\% \\
 Energia por inferência (\si{\micro\joule})$^{b}$ & 143,9 & 4,1 & $-$97,2\,\% \\
 \bottomrule
 \end{tabular}
-\fonte{Elaborada pela equipe. Tamanhos das tabelas por \caminho{ia/exportar.py}; tamanhos do \emph{firmware} pelo PlatformIO. $^{a}$~Ambiente \texttt{benchmark}, com as duas florestas e os vetores de teste; o \emph{firmware} da AP2 tinha \SI{616.6}{\kilo\byte}. $^{b}$~Latência $\times$ \SI{3.3}{\volt} $\times$ \SI{45}{\milli\ampere} (corrente média \estimativa{}, Apêndice~\ref{ap:energia}). $^{c}$~Pela marca d'água da pilha da tarefa: a chamada não passou do máximo que a tarefa já tinha usado, então o acréscimo fica abaixo da resolução do método; o código não aloca memória e a pilha guarda 6 inteiros de 16 bits e alguns índices.}
+\fonte{Elaborada pela equipe. Tamanhos das tabelas por \caminho{ia/exportar.py}; tamanhos do \emph{firmware} pelo PlatformIO. $^{a}$~Ambiente \texttt{benchmark}, com as duas florestas e os vetores de teste; o \emph{firmware} da AP2, com a mesma plataforma, tem \SI{616.4}{\kilo\byte}. $^{b}$~Latência $\times$ \SI{3.3}{\volt} $\times$ \SI{45}{\milli\ampere} (corrente média \estimativa{}, Apêndice~\ref{ap:energia}). $^{c}$~Pela marca d'água da pilha da tarefa: a chamada não passou do máximo que a tarefa já tinha usado, então o acréscimo fica abaixo da resolução do método; o código não aloca memória e a pilha guarda 6 inteiros de 16 bits e alguns índices.}
 \end{table}
 
 A poda melhorou o modelo, além de diminuí-lo: a floresta grande decorava

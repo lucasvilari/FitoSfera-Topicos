@@ -53,8 +53,8 @@ quantização não mudou nenhuma previsão em relação ao modelo podado em
 \section{O sistema em operação}
 
 O \emph{firmware} da \rotuloAP{} ocupa \SI{35860}{\byte} de RAM (10,9\,\%)
-e \SI{624061}{\byte} de \emph{flash} (47,6\,\%), \SI{7496}{\byte} a mais
-que o da AP2 compilado com a mesma versão das ferramentas: o modelo, o acumulador e a gravação na NVS. O pacote passou
+e \SI{624285}{\byte} de \emph{flash} (47,6\,\%), \SI{7892}{\byte} a mais
+que o da AP2 compilado com a mesma plataforma (\texttt{espressif32} 6.9.0): o modelo, o acumulador e a gravação na NVS. O pacote passou
 para \SI{20}{\byte}, o limite de uma notificação com o MTU padrão; a
 \SI{60}{\second}, são \SI{28.8}{\kilo\byte} por dia.
 
@@ -79,20 +79,20 @@ e o DHT11 aquecido ao sol (\SI{44.4}{\celsius}, acima dos
 
 \section{Requisitos atendidos}
 
-\noindent\textbf{Placar:} 23 de 26 requisitos atendidos, 2 atendidos em
+\noindent\textbf{Placar:} 24 de 26 requisitos atendidos, 1 atendido em
 parte, 1 não verificado e nenhum não atendido
-(Tabela~\ref{tab:rastreabilidade}). Dos 23, 8 vêm dos ensaios da AP2 e
+(Tabela~\ref{tab:rastreabilidade}). Dos 24, 8 vêm dos ensaios da AP2 e
 seguem valendo porque o código que eles testam não mudou; 9 foram
 verificados na \rotuloAP{} no PC, no chip pelo \emph{benchmark}
 (\RNF{12} e \RNF{13}) ou por inspeção (validação, comparação C contra
 Python, testes do aplicativo, pinos e tamanho do pacote); e 6 na
 campanha de \SI{8}{\hour} (\RF{01}, \RF{05}, \RF{07}, \RF{14}, \RNF{05}
-e \RNF{07}).
+e \RNF{07}). O \RF{15} juntou as duas medições no nó: a campanha mostrou
+o índice zerado pelo \texttt{03} e restaurado depois do reinício, e o
+teste do aplicativo por Web Bluetooth (\CT{27}), no dia seguinte, levou
+a segunda rega ao nó, que entrou no histórico.
 
-Os 3 que faltam: \RF{15} fica em parte porque a campanha teve uma rega
-só; o zerar e a restauração depois do reinício passaram, mas a entrada
-no histórico, que começa na segunda rega, não foi exercitada. Os dois
-restantes vêm da AP2: \RF{10}, porque o nó não guarda temperatura e
+Os 2 que faltam vêm da AP2: \RF{10}, porque o nó não guarda temperatura e
 umidade sem central (\DP{8}), e \RNF{01}, porque a equipe segue sem
 medidor USB.
 
@@ -106,9 +106,10 @@ medidor USB.
     um aviso cedo. Sem uma campanha com uma planta e regas anotadas, o
     número de 0,563 é uma estimativa do que o modelo faz num mundo parecido
     com a simulação.
-  \item \textbf{A escolha de rodar o modelo no chip se sustentou?} Sim
-    no espaço e, pelo tamanho, quase certamente no tempo: 8 árvores de
-    profundidade 5 são no máximo 40 comparações de inteiros. O ganho
+  \item \textbf{A escolha de rodar o modelo no chip se sustentou?} Sim,
+    no espaço e no tempo: \SI{2400}{\byte} de tabelas e
+    \SI{27.4}{\micro\second} por inferência a \SI{80}{\mega\hertz}
+    (\CT{26}), e 8 horas rodando a cada minuto sem travar (\CT{28}). O ganho
     (\DP{12}) é que a chance continua sendo calculada sem o celular por
     perto, e o índice sobrevive a um reinício na NVS. O custo é que trocar
     o modelo exige gravar o nó de novo.
@@ -120,8 +121,10 @@ medidor USB.
   \item \textbf{Decisão mais acertada e decisão que a equipe refaria.} A
     mais acertada foi validar por vaso desde o começo (\DP{14}): a
     validação por amostra deixava o modelo grande na frente, e era
-    ilusão. A equipe refaria o calendário: o \emph{firmware} deveria ter
-    ido ao chip antes do relatório, e não depois.
+    ilusão. A equipe refaria o calendário: o \emph{firmware} só foi ao chip
+    dois dias antes da entrega, e foi a gravação que revelou que a
+    plataforma sem versão fixa quebrava o BLE. Gravar cedo teria dado
+    tempo para uma campanha com o aplicativo e mais de uma rega.
   \item \textbf{O que acontece se o modelo errar?} O pior erro é o aviso
     que não vem. O aplicativo segue mostrando as leituras e o histórico
     de regas, e o usuário decide; o modelo só sugere. O aviso

@@ -7,7 +7,6 @@ import { RegistroDeColheita } from '@/dominio/modelos/RegistroDeColheita';
 import { LuzDoDia } from '@/dominio/regras/LuzDoDia';
 import { estagioDaPlanta } from '@/dominio/regras/EstagioDaPlanta';
 import { ehNoite, faixasDoPeriodo } from '@/dominio/regras/PeriodoDoDia';
-import { percentualDaRega } from '@/dominio/regras/RegaPeloModelo';
 import { JANELA_DA_ESTIMATIVA_MS } from '@/dominio/regras/EstimadorDeColheitaPorCondicoes';
 import { TEXTOS } from '@/textos';
 import { CartaoDasColheitas, EstadoDasColheitas } from '../colheita/CartaoDasColheitas';
@@ -16,6 +15,7 @@ import { FormularioDeColheita } from '../colheita/FormularioDeColheita';
 import { BotaoVoltar } from '../componentes/BotaoVoltar';
 import { BotaoPrincipal } from '../componentes/BotaoPrincipal';
 import { CartaoDaDificuldade } from '../componentes/CartaoDaDificuldade';
+import { CartaoDaChanceDeRega } from '../componentes/CartaoDaChanceDeRega';
 import { CartaoDaLuzDeHoje, INTERVALO_DA_LUZ_DE_HOJE_MS } from '../componentes/CartaoDaLuzDeHoje';
 import { CartaoDoHistorico, EstadoDoHistorico } from '../componentes/CartaoDoHistorico';
 import { ConfirmacaoDeExclusao } from '../componentes/ConfirmacaoDeExclusao';
@@ -475,12 +475,7 @@ export function TelaDetalheDaPlanta({ id }: { id: string }) {
             )}
           />
           {item.ultimaLeitura?.probabilidadeDeRega !== undefined ? (
-            <View style={estilos.chanceDeRega} accessible>
-              <Text style={TEXTO.subtitulo}>
-                {TEXTOS.condicoes.chanceDeRega(percentualDaRega(item.ultimaLeitura.probabilidadeDeRega))}
-              </Text>
-              <Text style={TEXTO.corpo}>{TEXTOS.condicoes.explicacaoDaChanceDeRega}</Text>
-            </View>
+            <CartaoDaChanceDeRega probabilidade={item.ultimaLeitura.probabilidadeDeRega} />
           ) : null}
           <CartaoDaLuzDeHoje
             luz={luzDeHoje}
@@ -709,5 +704,4 @@ const estilos = StyleSheet.create({
   },
   erro: { color: CORES.erro, textAlign: 'center' },
   texto: { textAlign: 'center', marginTop: ESPACO.medio, paddingHorizontal: ESPACO.folgado },
-  chanceDeRega: { marginTop: ESPACO.medio, gap: ESPACO.pequeno },
 });

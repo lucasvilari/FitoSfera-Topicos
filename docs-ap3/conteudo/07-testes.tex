@@ -20,10 +20,9 @@ do \texttt{ia/treinar.py}; a comparação entre o modelo em C e o Python
 no PC, com os 64 vetores do \texttt{vetores\_teste.h}; e os testes
 automáticos do gravador (\texttt{python3} \texttt{-m} \texttt{unittest}
 \texttt{discover} \texttt{gravador}, 11 testes) e do aplicativo
-(\texttt{npm test}, 124 suítes e 1\,257 testes), todos passando. Os
-casos que dependem do chip (\CT{26} e \CT{28}) ficam como
-\naoverificado{} até a equipe gravar o nó e rodar a campanha de
-\SI{8}{\hour}.
+(\texttt{npm test}, 125 suítes e 1\,266 testes), todos passando. No
+chip, entram o \emph{benchmark} (\CT{26}) e a campanha de \SI{8}{\hour}
+(\CT{28}), com os registros em \caminho{ensaios-ap3/}.
 
 \section{Casos de teste}
 \label{sec:testes-casos}
@@ -74,7 +73,7 @@ CT-23 & RNF-09 & tamanho do pacote & \texttt{sizeof(pacote)} = 20 na \rotuloAP{}
 CT-24 & RNF-10 & F1 da classe \enquote{precisa} num vaso fora do treino & GroupKFold por vaso (6 dobras): 0,563 $\pm$ 0,086, contra 0,273 da regra fixa; por ano: 0,585 & \aprovado \\
 CT-25 & RF-13, RF-14, RNF-11, RNF-13 & C contra Python no PC; tamanho das tabelas & 64 de 64 vetores; diferença máxima $4{,}9\times10^{-7}$; acumulador com 24 h iguais: 0,318 nos dois; tabelas de \SI{2400}{\byte}, sem \texttt{malloc} & \aprovado \\
 CT-26 & RNF-12, RNF-13 & latência, pilha e concordância no chip a \SI{80}{\mega\hertz} & no chip a \SI{80}{\mega\hertz}: \SI{27.4}{\micro\second} por inferência (\SI{969.2}{\micro\second} na \enquote{antes}); diferença máxima 0,000000; pilha abaixo da resolução; \emph{heap} \SI{264}{\byte} menor durante o teste & \aprovado \\
-CT-27 & RF-16, RF-17 & aviso e comando de rega no aplicativo & testes automáticos: aviso acima de 0,32, um por ciclo; \texttt{03} na rega de agora, reenviado ao reconectar; falha do sensor não desfaz a rega & \aprovado \\
+CT-27 & RF-15, RF-16, RF-17 & aviso e comando de rega no aplicativo & testes automáticos: aviso acima de 0,32, um por ciclo; \texttt{03} na rega de agora, reenviado ao reconectar. Com o nó, por Web Bluetooth: chance igual à serial; \texttt{03} chegou no mesmo segundo e entrou no histórico & \aprovado \\
 CT-28 & RF-01, RF-05, RF-07, RF-14, RF-15, RNF-05, RNF-07 & \textbf{campanha de \SI{8}{\hour}} com o modelo no chip; o notebook no lugar do aplicativo & \SI{8.16}{\hour}; 490 de 490 pacotes, mediana \SI{60.2}{\second}; byte 19 igual à serial em 403 de 403; 413 linhas com 9 campos; índice restaurado depois do EN & \parcial \\
 CT-29 & DP-13 & o modelo sobre os dados reais da AP2 (fora da distribuição) & primeiro aviso em \SI{23.7}{\hour} (chance 0,38); nenhum vaso simulado chegou ao limite; \SI{44.4}{\celsius} acima do máximo do treino (\SI{40.8}{\celsius}) & \parcial \\
 CT-30 & RF-07 & gravador aceita 19 e \SI{20}{\byte} & 11 de 11 testes automáticos; \texttt{prob\_pct} gravado; arquivos da AP2 relidos com \texttt{--periodo 300} & \aprovado \\
@@ -113,7 +112,13 @@ CT-30 & RF-07 & gravador aceita 19 e \SI{20}{\byte} & 11 de 11 testes automátic
     decodificador (8, 19 e \SI{20}{\byte}; \texttt{0xFF} vira
     \enquote{sem chance}), o \texttt{SensorBluetooth} (o \texttt{03} vai
     na hora ou na próxima conexão), o \texttt{RegistrarRega} (rega de
-    outro dia não avisa o nó) e o aviso pelo modelo (um por ciclo).
+    outro dia não avisa o nó) e o aviso pelo modelo (um por ciclo). Em
+    06/12/2026, o aplicativo também falou com o nó real, pela prévia web
+    no Chromium do notebook com Web Bluetooth: pareou, mostrou a mesma
+    chance da serial e, com o nó ao sol, o \texttt{03} de
+    \enquote{Registrar rega} chegou ao nó no mesmo segundo. Foi a segunda
+    rega do nó, e a serial mostrou a referência saindo do histórico
+    (\SI{23.8}{\kilo\pascal\cdot\hour}), e não do valor fixo de 60.
   \item \textbf{A campanha de \SI{8}{\hour}} (\CT{28}). O roteiro está na
     Seção~\ref{sec:campanha-ap3}: o nó com o modelo, uma rega registrada
     no começo e um EN no meio. Rodou em 05/12/2026 com o notebook no

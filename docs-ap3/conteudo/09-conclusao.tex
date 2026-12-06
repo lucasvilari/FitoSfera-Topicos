@@ -26,7 +26,9 @@
   \item \textbf{Pouco tempo no chip.} O \emph{benchmark} (\CT{26})
     confirmou latência e concordância no próprio nó, mas a operação
     contínua com o modelo se resume à campanha de \SI{8}{\hour}
-    (\CT{28}), com uma rega só e o notebook no lugar do aplicativo.
+    (\CT{28}), com o notebook no lugar do aplicativo, e a um teste do
+    aplicativo com o nó pelo Web Bluetooth do Chromium (\CT{27}). O
+    aplicativo ainda não rodou no celular Android ligado ao nó.
   \item \textbf{Sem segurança no BLE.} Continua sem pareamento: qualquer
     central ao alcance pode escrever \texttt{03} e zerar o índice
     (Seção~\ref{sec:operacao}).
@@ -42,8 +44,8 @@ O próximo passo é trocar a simulação por um vaso de verdade. A equipe
 propõe:
 
 \begin{enumerate}
-  \item repetir a campanha com o aplicativo como central e mais de uma
-    rega, para fechar o \RF{15}, e medir a corrente do nó (\RNF{01});
+  \item repetir a campanha com o aplicativo no celular Android como
+    central, e medir a corrente do nó (\RNF{01});
   \item uma campanha de duas a quatro semanas com uma planta real, regas
     registradas no aplicativo e o vaso pesado numa balança de cozinha
     antes de cada rega, para ter rótulos medidos e comparar com a
@@ -69,13 +71,12 @@ Na \rotuloAP, ninguém repete o papel da AP2.
   \item \textbf{Lucas Vilarinho} (dados e modelo): pipeline de dados,
     simulador de rótulos, treino, otimização e exportação do modelo, e a
     integração do aplicativo FitoSfera ao repositório.
-    \pendente{confirmar}
   \item \textbf{Gabriel Araújo} (\emph{firmware} e integração): acumulador
     e modelo no \emph{firmware}, comando de rega, NVS e ambiente de
-    \emph{benchmark}. \pendente{confirmar}
+    \emph{benchmark}.
   \item \textbf{Matheus Carneiro} (documentação e testes): relatório,
     testes do gravador e do aplicativo, e o roteiro da campanha de
-    \SI{8}{\hour}. \pendente{confirmar}
+    \SI{8}{\hour}.
 \end{itemize}
 
 \imprimirTabelaIntegrantes

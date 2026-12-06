@@ -1,0 +1,29 @@
+2026-12-06T15:48:28.281+00:00 # inicio_gravador procurando 'FitoSfera'
+2026-12-06T15:48:28.934+00:00 # encontrado 8C:94:DF:8F:FA:16 rssi=-44 dBm
+2026-12-06T15:48:30.578+00:00 # conectado 8C:94:DF:8F:FA:16
+2026-12-06T15:48:30.956+00:00 # inscrito a assinatura faz o nó medir e enviar na hora
+2026-12-06T15:48:46.897+00:00 seq=134 boot=a119 T=None UR=None lux=946 acum=103769 sem_sucesso=10070s agua=-%
+2026-12-06T15:50:02.851+00:00 seq=135 boot=a119 T=None UR=None lux=953 acum=104965 sem_sucesso=75s agua=-%
+2026-12-06T15:51:18.806+00:00 seq=136 boot=a119 T=None UR=None lux=888 acum=106130 sem_sucesso=75s agua=-%
+2026-12-06T15:52:34.761+00:00 seq=137 boot=a119 T=None UR=None lux=801 acum=107201 sem_sucesso=75s agua=-%
+2026-12-06T15:53:50.716+00:00 seq=138 boot=a119 T=None UR=None lux=766 acum=108200 sem_sucesso=75s agua=-%
+2026-12-06T15:55:06.670+00:00 seq=139 boot=a119 T=None UR=None lux=697 acum=109128 sem_sucesso=75s agua=-%
+2026-12-06T15:56:22.624+00:00 seq=140 boot=a119 T=None UR=None lux=814 acum=110042 sem_sucesso=75s agua=-%
+2026-12-06T15:57:38.579+00:00 seq=141 boot=a119 T=None UR=None lux=888 acum=111050 sem_sucesso=75s agua=-%
+2026-12-06T15:58:54.532+00:00 seq=142 boot=a119 T=None UR=None lux=1191 acum=112375 sem_sucesso=75s agua=-%
+2026-12-06T16:00:10.486+00:00 seq=143 boot=a119 T=None UR=None lux=1599 acum=114207 sem_sucesso=75s agua=-%
+2026-12-06T16:01:26.444+00:00 seq=144 boot=a119 T=None UR=None lux=1389 acum=116126 sem_sucesso=75s agua=-%
+2026-12-06T16:02:42.394+00:00 seq=145 boot=a119 T=None UR=None lux=1272 acum=117763 sem_sucesso=75s agua=-%
+2026-12-06T16:03:58.350+00:00 seq=146 boot=a119 T=None UR=None lux=1480 acum=119577 sem_sucesso=75s agua=-%
+2026-12-06T16:05:14.304+00:00 seq=147 boot=a119 T=None UR=None lux=1335 acum=121332 sem_sucesso=75s agua=-%
+2026-12-06T16:06:30.258+00:00 seq=148 boot=a119 T=None UR=None lux=2022 acum=123547 sem_sucesso=75s agua=-%
+2026-12-06T16:07:46.212+00:00 seq=149 boot=a119 T=None UR=None lux=1751 acum=125944 sem_sucesso=75s agua=-%
+2026-12-06T16:07:56.325+00:00 # desconectado 8C:94:DF:8F:FA:16
+2026-12-06T16:07:59.447+00:00 # encontrado 8C:94:DF:8F:FA:16 rssi=-42 dBm
+2026-12-06T16:08:00.753+00:00 # conectado 8C:94:DF:8F:FA:16
+2026-12-06T16:08:00.935+00:00 # inscrito a assinatura faz o nó medir e enviar na hora
+2026-12-06T16:08:01.031+00:00 seq=2 boot=3fa3 T=32.8 UR=46.0 lux=1703 acum=16 sem_sucesso=2s agua=2%
+2026-12-06T16:09:01.142+00:00 seq=3 boot=3fa3 T=32.8 UR=46.0 lux=1319 acum=1531 sem_sucesso=60s agua=2%
+2026-12-06T16:10:01.301+00:00 seq=4 boot=3fa3 T=32.3 UR=46.0 lux=996 acum=2691 sem_sucesso=60s agua=2%
+2026-12-06T16:11:01.460+00:00 seq=5 boot=3fa3 T=31.8 UR=47.0 lux=1321 acum=3852 sem_sucesso=60s agua=2%
+2026-12-06T16:11:15.023+00:00 # fim_gravador 20 pacotes nesta execução

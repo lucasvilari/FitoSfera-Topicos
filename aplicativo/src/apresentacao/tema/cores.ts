@@ -26,6 +26,8 @@ export const CORES = {
   textoDaAcao: '#FCF5EA',
   sombraDaAcao: '#325028',
   acaoRega: '#356A9A',
+  /** Fundo claro do ícone de rega, no mesmo azul da ação de regar. */
+  fundoDaRega: '#E1EBF4',
   sombraDaAcaoRega: '#234766',
 
   barraDeAbas: '#FBF3E6',
