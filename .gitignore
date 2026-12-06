@@ -34,3 +34,5 @@ docs-ap3/*.fls
 docs-ap3/*.fdb_latexmk
 docs-ap3/*.lol
 docs-ap3/*.synctex.gz
+docs-ap3/main.pdf
+docs-ap3/*.brf

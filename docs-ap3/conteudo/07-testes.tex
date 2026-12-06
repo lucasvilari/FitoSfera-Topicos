@@ -105,8 +105,8 @@ CT-30 & RF-07 & gravador aceita 19 e \SI{20}{\byte} & 11 de 11 testes automátic
     mesma chance do \texttt{atributos.py} (0,318).
   \item \textbf{No chip} (\CT{26}). O ambiente \texttt{benchmark} roda os
     mesmos 64 vetores no ESP32, mede a inferência 200 vezes (20 no modelo
-    \enquote{antes}) e imprime pilha e \emph{heap}. Compila, mas não foi
-    gravado em 05/12/2026: \SI{27.4}{\micro\second} por inferência e a
+    \enquote{antes}) e imprime pilha e \emph{heap}. Foi gravado no nó em
+    05/12/2026: \SI{27.4}{\micro\second} por inferência e a
     mesma probabilidade do Python nos 64 vetores.
   \item \textbf{O aplicativo} (\CT{27}). Os testes novos cobrem o
     decodificador (8, 19 e \SI{20}{\byte}; \texttt{0xFF} vira

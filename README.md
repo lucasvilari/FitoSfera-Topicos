@@ -20,7 +20,9 @@ FitoSfera-Topicos/
 ├── gravador/      central BLE em Python que grava campanhas no notebook (AP2)
 ├── dados/         CSV da campanha de 24 h da AP2, limpar.py e grafico.py
 ├── ensaios/       evidências dos ensaios da AP2; RESULTADOS.md resume
-└── docs/          fontes LaTeX dos relatórios
+├── ensaios-ap3/   benchmark no chip, campanha de 8 h e teste do app com o nó (AP3)
+├── docs/          fontes LaTeX do relatório da AP2
+└── docs-ap3/      fontes LaTeX e PDF do relatório da AP3 (AP3_eq02_relatorio.pdf)
 ```
 
 O firmware fica sempre em `firmware/`, na raiz, e não dentro de `aplicativo/`. O firmware não tem credenciais:
@@ -62,10 +64,15 @@ de implementação e limitações em [`firmware/README.md`](firmware/README.md).
   embarcada contra 0,273 da regra fixa de índice de secagem. Detalhes e limitações em [`ia/README.md`](ia/README.md).
 - Código C do modelo conferido no PC contra o scikit-learn (diferença < 10⁻⁶). Firmware com o modelo:
   RAM estática 35,9 kB (10,9 %), flash 624 kB (47,6 %).
-- App: 124 suítes e 1257 testes passando, incluindo o pacote de 20 bytes, o comando `03` (com reenvio na
-  próxima conexão) e o aviso pelo modelo.
-- Pendente no hardware: rodar o ambiente `benchmark` (latência, pilha e heap medidos no chip) e uma
-  **campanha de 8 h** com o modelo embarcado e o app.
+- App: 125 suítes e 1266 testes passando, incluindo o pacote de 20 bytes, o comando `03` (com reenvio na
+  próxima conexão), o aviso pelo modelo e o cliente Web Bluetooth da prévia web.
+- Benchmark no nó a 80 MHz (`ensaios-ap3/ct26-benchmark.log`): 27,4 µs por inferência (969,2 µs no modelo
+  antes da otimização), mesma probabilidade do Python nos 64 vetores.
+- Campanha de 8,16 h em 05/12/2026 (`ensaios-ap3/`), com o notebook no lugar do app: 490 de 490 pacotes de
+  20 bytes, completude de 100 %, byte 19 igual à serial nos 403 pacotes comparáveis, índice restaurado da NVS
+  depois de um reinício.
+- App ligado ao nó real pelo Web Bluetooth do Chromium (06/12/2026): mesma chance da serial e `03` entregue.
+  No celular Android com o nó, ainda não testado.
 
 **AP2 (24 e 25/10/2026, firmware com envio a cada 5 min e pacote de 19 bytes)**
 
@@ -82,5 +89,5 @@ Apêndice C do relatório da AP2.
 - Nó sem energia: `desconectado` em 3,6 e 5,9 s (CT-18). Reinício: id novo, sem repetidas nem perdas falsas
   (CT-17), mas a seq 1, medida 2 s depois de ligar, se perde quando o gravador demora a reconectar.
 
-Observação: o `gravador/` decodifica o pacote de 19 bytes da AP2. Para gravar uma campanha com o firmware
-atual, ele precisa aceitar o pacote de 20 bytes.
+Observação: o `gravador/` aceita os dois pacotes, o de 19 bytes da AP2 e o de 20 bytes da AP3 (ver
+`gravador/README.md`).

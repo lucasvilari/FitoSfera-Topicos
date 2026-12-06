@@ -74,7 +74,7 @@ A velocidade de gravação foi reduzida para 115200, porque 460800 falhou com o 
 
 ```ini
 [env:esp32dev]
-platform = espressif32
+platform = espressif32 @ 6.9.0   ; a 7.x em diante (Arduino core 3) quebra o NimBLE-Arduino 1.4
 board = esp32dev
 framework = arduino
 monitor_speed = 115200
